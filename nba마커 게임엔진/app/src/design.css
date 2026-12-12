@@ -545,6 +545,12 @@ label select,
   background: #1010159c;
   backdrop-filter: blur(6px);
 }
+.profile-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
 .pass-id span {
   width: 6px;
   height: 6px;
@@ -552,7 +558,8 @@ label select,
   border-radius: 50%;
 }
 .pass-id i,
-.pass-bottom p i {
+.pass-bottom p i,
+.pass-role i {
   background: #ffffff4f;
   width: 1px;
   height: 12px;
@@ -628,7 +635,7 @@ label select,
   padding: 4px 0;
   display: flex;
   flex-direction: column;
-  min-height: 690px;
+  min-height: 772px;
 }
 .form-header {
   display: flex;
@@ -643,20 +650,88 @@ label select,
   line-height: 1.25;
 }
 .form-header .random {
+  flex: none;
+  font-size: 15px;
+  min-height: 44px;
+  padding: 10px 16px;
+  color: #ff9b69;
+  border: 1px solid #bc5e33;
+  background: #ff733612;
+}
+.form-header .random svg {
+  width: 20px;
+  height: 20px;
+}
+.form-header .random:hover:not(:disabled) {
+  color: #ffd5bd;
+  background: #ff733624;
+  border-color: var(--accent);
+}
+.undo-profile {
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #dbdee6;
+  background: #101115cc;
+  border: 1px solid #ffffff40;
+  border-radius: 7px;
+  font-size: 14px;
+}
+.undo-profile:hover {
+  background: #282b34;
+}
+.pass-role i {
+  display: inline-block;
+}
+.jersey .long-jersey {
+  font-size: 2.75cqw;
+}
+.pass-bottom .latin-player,
+.profile-copy .latin-player {
+  font-family: var(--display);
+  letter-spacing: -0.014em;
+  font-weight: 700;
+  line-height: 1.03;
+  word-break: normal;
+}
+.pass-bottom .latin-player {
+  font-size: clamp(36px, 12cqw, 64px);
+}
+.profile-copy .latin-player {
+  white-space: normal;
+  overflow: visible;
+  font-size: clamp(27px, 8cqw, 42px);
+  max-width: 55%;
+  margin: 8px 0;
+}
+.profile-story .kicker {
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.profile-story p {
+  font-size: 16px;
+}
+.team-hint strong {
+  color: #f1f1f3;
+}
+.setup-form footer button {
+  color: #ff9863;
   font-size: 13px;
-  min-height: 36px;
-  padding: 8px 12px;
-  color: #c5c8cf;
-  background: transparent;
-  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.random:hover:not(:disabled) {
-  color: white;
-  background: #24262c;
+.create .fields label,
+.create .field-title {
+  font-size: 14px;
 }
+.create input,
+.create select {
+  font-size: 16px;
+}
+
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 23px 0 26px;
   border-bottom: 1px solid #34363b;
 }
@@ -778,10 +853,6 @@ label select,
   gap: 12px;
   font-size: 16px;
   border-radius: 9px;
-}
-.setup-actions .primary svg {
-  width: 21px;
-  height: 21px;
 }
 .setup-form footer {
   text-align: center;
@@ -1673,7 +1744,7 @@ td .text-link {
     margin-top: 8px;
   }
   .setup-form {
-    min-height: 630px;
+    min-height: 677px;
   }
   .form-header h1 {
     font-size: 32px;
@@ -2000,8 +2071,10 @@ td .text-link {
     margin-top: 3px;
   }
   .form-header .random {
-    padding: 6px 0;
-    font-size: 12px;
+    padding: 8px 11px;
+    font-size: 14px;
+    gap: 6px;
+    min-height: 42px;
   }
   .kicker {
     font-size: 13px;
@@ -2230,6 +2303,16 @@ td .text-link {
     width: 94%;
   }
   .form-header .random {
+    padding: 8px;
+    gap: 4px;
+  }
+  .form-header h1 {
+    font-size: 23px;
+  }
+  .form-header {
+    gap: 6px;
+  }
+  .pass-role {
     font-size: 11px;
   }
   .top h1 {
@@ -2380,4 +2463,102 @@ details summary {
 details summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
+}
+
+@media (max-width: 820px) {
+  .player-tile {
+    height: 245px;
+  }
+  .profile-tools {
+    gap: 7px;
+  }
+  .pass-bottom .latin-player {
+    font-size: clamp(26px, 8.25cqw, 38px);
+    white-space: normal;
+    overflow: visible;
+    max-width: 62%;
+    margin: 7px 0;
+    line-height: 1;
+  }
+  .pass-bottom p {
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .pass-role {
+    gap: 6px;
+  }
+  .pass-role b {
+    padding-inline: 8px;
+  }
+  .pass-role i {
+    height: 10px;
+  }
+  .pass-stats {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+  .pass-bottom .pass-stats > div:first-child {
+    padding-left: 0;
+  }
+  .undo-profile {
+    min-height: 42px;
+    width: 42px;
+    padding: 0;
+  }
+  .undo-profile span {
+    display: none;
+  }
+  .profile-copy .latin-player {
+    margin: 5px 0;
+    font-size: clamp(24px, 8cqw, 36px);
+  }
+}
+@media (max-width: 540px) {
+  .create .steps button svg {
+    display: none;
+  }
+  .create .steps button {
+    font-size: 14px;
+  }
+  .player-tile {
+    height: 225px;
+  }
+  .pass-bottom p {
+    font-size: 12px;
+  }
+  .form-header .random svg {
+    width: 18px;
+    height: 18px;
+  }
+  .picks:not(.position) button {
+    font-size: 12px;
+  }
+  .pass-role {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  .pass-bottom .latin-player {
+    font-size: 24px;
+    max-width: 63%;
+  }
+  .pass-role {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .undo-profile {
+    width: 38px;
+  }
+  .pass-bottom p {
+    font-size: 11px;
+  }
+  .create .steps button {
+    font-size: 13px;
+  }
+  .picks:not(.position) button {
+    font-size: 11px;
+  }
+  .profile-copy .latin-player {
+    font-size: 23px;
+  }
 }

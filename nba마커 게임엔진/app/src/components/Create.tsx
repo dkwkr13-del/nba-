@@ -1,9 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import {
-  ArrowRight,
   ChevronLeft,
   FolderOpen,
-  Shuffle,
+  Dices,
+  Undo2,
+  BookOpen,
   Upload,
   X,
   Check,
@@ -11,45 +12,41 @@ import {
   Activity,
   Target,
 } from 'lucide-react'
-import { defaults, posNames, colors } from '../data/rules'
-import { positions, builds, type Profile, type Start } from '../types/game'
+import { clubs, posNames, colors, rules } from '../data/rules'
+import { rollProfile, entryLeague, entryTeam, startRanges, initialEnergy } from '../engine/profile'
+import { positions, builds, motivations, conditions, type Profile, type Start } from '../types/game'
 import { useGame } from '../store/game'
 import { Brand, Poster } from './ui'
 
-const steps = ['기본 정보', '신체 조건', '플레이 성향']
-const starts: { id: Start; name: string; range: number[]; age: number; desc: string }[] = [
+const steps = ['기본 정보', '신체 조건', '플레이 성향', '선수 배경']
+const starts: { id: Start; name: string; age: number; desc: string }[] = [
   {
     id: 'youth',
     name: '유소년',
-    range: [12, 13],
     age: 12,
     desc: '아카데미에서 농구의 기본기를 차근차근 배운다.',
   },
   {
     id: 'high',
     name: '고등학교',
-    range: [14, 17],
     age: 14,
     desc: '미국 고교에서 출전 경쟁과 대학 진학에 도전한다.',
   },
   {
     id: 'college',
     name: '대학',
-    range: [18, 21],
     age: 18,
     desc: 'NCAA에서 실력을 증명하고 드래프트를 준비한다.',
   },
   {
     id: 'pro',
     name: '프로 도전',
-    range: [19, 35],
     age: 19,
     desc: 'G리그에서 프로 생활을 시작해 NBA 문을 두드린다.',
   },
   {
     id: 'free',
     name: '자유 설정',
-    range: [12, 35],
     age: 16,
     desc: '나이에 맞춰 유소년부터 프로 도전까지 시작점을 정한다.',
   },
@@ -93,22 +90,31 @@ export function ImportFile() {
   )
 }
 export default function Create() {
-  const { request, slots, busy, id, w, generation } = useGame()
+  const { request, slots, busy, id, w, generation, startingNew } = useGame()
   const previous = generation && w?.retired ? w : undefined
-  const startYear = previous ? previous.year + Number(previous.day > 0) : defaults.year
-  const [show, setShow] = useState(!previous && !!slots.length)
-  useEffect(() => {
-    if (slots.length && !previous) setShow(true)
-  }, [slots.length, previous])
+  const startYear = previous ? previous.year + Number(previous.day > 0) : undefined
+  const [show, setShow] = useState(!previous && !startingNew && !!slots.length)
   const [step, setStep] = useState(0)
-  const [p, set] = useState({ ...defaults, year: startYear })
+  const [p, set] = useState<Profile>(() => rollProfile(Math.random, startYear, previous?.profile.name))
+  const [history, setHistory] = useState<Profile[]>([])
+  const league = entryLeague(p)
+  const firstTeam = clubs[league][entryTeam(p)]
   const route = starts.find((a) => a.id === p.start)!
+  const applyDate = (next: Profile) => {
+    if (next.birthday === '02-29' && new Date(Date.UTC(next.year - next.age, 1, 29)).getUTCMonth() !== 1)
+      return { ...next, birthday: '02-28' }
+    return next
+  }
   const change = <K extends keyof Profile>(field: K, val: Profile[K]) =>
-    set((old) => ({ ...old, [field]: val }))
+    set((old) => {
+      const next = { ...old, [field]: val }
+      if (entryLeague(old) !== entryLeague(next)) next.startingTeam = 0
+      return next
+    })
   const playerName = p.name || '이름 없음'
   const numeric = (
     title: string,
-    k: 'height' | 'weight' | 'wingspan' | 'age' | 'number' | 'year',
+    k: 'height' | 'weight' | 'wingspan' | 'age' | 'number' | 'year' | 'academics',
     min: number,
     max: number,
   ) => (
@@ -122,13 +128,14 @@ export default function Create() {
         min={min}
         max={max}
         onChange={(e) => change(k, e.target.valueAsNumber)}
+        onBlur={k === 'year' || k === 'age' ? () => set(applyDate) : undefined}
       />
     </label>
   )
   const choice = (
     title: string,
-    k: 'hand' | 'family' | 'experience' | 'personality' | 'difficulty',
-    choices: string[],
+    k: 'hand' | 'family' | 'experience' | 'personality' | 'difficulty' | 'condition' | 'motivation',
+    choices: readonly string[],
   ) => (
     <label>
       {title}
@@ -142,25 +149,27 @@ export default function Create() {
   function preset(key: Start) {
     const age = starts.find((a) => a.id === key)!.age
     const height = [166, 178, 184, 190, 187][starts.findIndex((a) => a.id === key)]
-    set({ ...p, start: key, age, height, weight: height - 110, wingspan: height + 6 })
+    set(
+      applyDate({
+        ...p,
+        start: key,
+        age,
+        height,
+        weight: height - 110,
+        wingspan: height + 6,
+        startingTeam: 0,
+      }),
+    )
   }
   function randomize() {
-    const pick = <T,>(a: readonly T[]) => a[Math.floor(Math.random() * a.length)]
-    const pos = pick(positions),
-      height = Math.min(
-        220,
-        Math.round(174 + positions.indexOf(pos) * 6 + Math.random() * 8 + (Math.min(p.age, 19) - 14) * 2),
-      )
-    set({
-      ...p,
-      pos,
-      name: pick(['이현우', '김시온', '문재윤', '박준서', '최도윤', '장우진', '강민호', '정한결']),
-      number: Math.floor(Math.random() * 100),
-      build: pick(builds),
-      height,
-      weight: height - 108,
-      wingspan: height + Math.round(Math.random() * 13),
-    })
+    setHistory([...history.slice(-19), p])
+    set(rollProfile(Math.random, startYear, p.name))
+  }
+  function undo() {
+    const last = history.at(-1)
+    if (!last) return
+    set(last)
+    setHistory(history.slice(0, -1))
   }
   return (
     <main className="create">
@@ -187,14 +196,16 @@ export default function Create() {
             <div className="pass-id">
               <span /> PLAYER PASS <i /> {p.year || '—'}
             </div>
-            <div className="pass-bottom">
+            <div className="pass-bottom" aria-live="polite" aria-atomic="true">
               <div className="pass-role">
-                <b style={{ background: p.color }}>{p.pos}</b> {posNames[p.pos]}
+                <b style={{ background: p.color }}>{p.pos}</b> {posNames[p.pos]} <i /> {p.build}
               </div>
-              <h2>{playerName}</h2>
+              <h2 className={/^[A-Za-z ]+$/.test(playerName) ? 'latin-player' : ''} title={playerName}>
+                {playerName}
+              </h2>
               <p>
                 {p.country}
-                <i /> {p.age || '—'}세 <i /> {route.name}
+                <i /> {p.age || '—'}세 <i /> {route.name} <i /> {p.difficulty}
               </p>
               <div className="pass-stats">
                 {[
@@ -218,10 +229,31 @@ export default function Create() {
               <div className="kicker">NEW CAREER</div>
               <h1>{previous ? '다음 선수 만들기' : '선수 만들기'}</h1>
             </div>
-            <button onClick={randomize} title="이름과 플레이 유형 무작위 생성" className="soft random">
-              <Shuffle />
-              랜덤 생성
-            </button>
+            <div className="profile-tools">
+              {history.length > 0 && (
+                <button
+                  className="undo-profile"
+                  type="button"
+                  aria-label="이전 프로필로 되돌리기"
+                  title="이전 프로필로 되돌리기"
+                  onClick={undo}
+                  disabled={busy}
+                >
+                  <Undo2 />
+                  <span>되돌리기</span>
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={randomize}
+                title="미국 국적으로 프로필 전체 다시 뽑기"
+                className="soft random"
+                disabled={busy}
+              >
+                <Dices />
+                랜덤 프로필
+              </button>
+            </div>
           </div>
           {previous && (
             <div className="inset">
@@ -231,7 +263,7 @@ export default function Create() {
           )}
           <div className="steps">
             {steps.map((s, i) => {
-              const I = [UserRound, Activity, Target][i]
+              const I = [UserRound, Activity, Target, BookOpen][i]
               return (
                 <button
                   key={s}
@@ -293,10 +325,12 @@ export default function Create() {
                     </button>
                   ))}
                 </div>
-                <p className="hint">{route.desc}</p>
+                <p className="hint team-hint">
+                  <strong>{firstTeam}</strong> · {route.desc}
+                </p>
               </div>
               <div className="fields-row">
-                {numeric('시작 나이', 'age', route.range[0], route.range[1])}
+                {numeric('시작 나이', 'age', startRanges[p.start][0], startRanges[p.start][1])}
                 <label>
                   생일{' '}
                   <input
@@ -328,7 +362,7 @@ export default function Create() {
                 {choice('농구 경험', 'experience', ['입문', '학교 대표', '엘리트'])}
               </div>
               <div className="fields-row">
-                {choice('가족 경제 상황', 'family', ['빠듯함', '보통', '여유'])}
+                {choice('시작 컨디션', 'condition', conditions)}
                 {choice('성격', 'personality', ['차분함', '승부사', '리더', '자유로움'])}
               </div>
               <div>
@@ -347,9 +381,11 @@ export default function Create() {
                   ))}
                 </div>
               </div>
-              <p className="hint">키와 몸무게는 시작 시점 기준이야. 성장 속도와 최종 신장은 선수마다 달라.</p>
+              <p className="hint">
+                체력 {initialEnergy[p.condition ?? '양호']}으로 시작해. 키와 몸무게는 나이와 훈련에 따라 변해.
+              </p>
             </div>
-          ) : (
+          ) : step === 2 ? (
             <div className="fields">
               <div>
                 <div className="field-title">플레이스타일</div>
@@ -382,6 +418,40 @@ export default function Create() {
                     : '훈련과 출전 기회에 따라 성장하고 경쟁해.'}
               </p>
             </div>
+          ) : (
+            <div className="fields">
+              <label>
+                첫 소속
+                <select
+                  aria-label="첫 소속"
+                  value={entryTeam(p)}
+                  onChange={(e) => change('startingTeam', Number(e.target.value))}
+                >
+                  {clubs[league].map((club, index) => (
+                    <option value={index} key={club}>
+                      {club}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className="fields-row">
+                {numeric('학업', 'academics', 0, 100)}
+                {choice('가족 경제 상황', 'family', ['빠듯함', '보통', '여유'])}
+              </div>
+              {choice('농구 시작 계기', 'motivation', motivations)}
+              <div className="profile-story inset">
+                <div className="kicker">
+                  {rules[league].label} · {firstTeam}
+                </div>
+                <p>
+                  {p.motivation}. 내가 농구를 시작한 계기다. 이제 {firstTeam}에서 {p.number || 0}번 유니폼을
+                  입고 내 자리를 찾아간다.
+                </p>
+                {league !== 'G' && (
+                  <small>학업은 100점 만점이야. 48점 미만이면 대학 장학금에 제한이 생겨.</small>
+                )}
+              </div>
+            </div>
           )}
           <div className="setup-actions">
             {step > 0 && (
@@ -398,16 +468,21 @@ export default function Create() {
               }
             >
               커리어 시작
-              <ArrowRight />
             </button>
           </div>
           <footer>
-            {previous
-              ? '기존 리그와 역사 계승'
-              : p.year === 2026
-                ? '2026–27 GM 로스터 기반'
-                : '가상 로스터 기반'}{' '}
-            · {previous ? '기존 선수의 자산과 기술은 이어받지 않아.' : '첫날부터 새로운 농구 역사가 시작돼.'}
+            {previous ? (
+              '기존 리그와 역사 계승 · 자산과 기술은 새로 시작해.'
+            ) : p.year === 2026 ? (
+              '2026–27 NBA GM 로스터 · 시작 전까지 직접 수정할 수 있어.'
+            ) : (
+              <>
+                {p.year || '—'}년 가상 로스터 ·{' '}
+                <button type="button" onClick={() => set(applyDate({ ...p, year: 2026 }))}>
+                  2026–27 NBA GM 로스터로 변경
+                </button>
+              </>
+            )}
           </footer>
         </div>
       </div>

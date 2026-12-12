@@ -2,8 +2,13 @@ import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 const start = async (page: Page) => {
   await page.goto('/')
+  const name = await page.getByLabel('선수 이름').inputValue()
+  await btn(page, '고등학교').click()
+  await page.getByLabel('생일').fill('03-12')
+  await page.getByLabel('시작 연도').fill('2026')
   await page.getByRole('button', { name: '커리어 시작', exact: true }).click()
   await expect(page.getByRole('heading', { name: '홈', exact: true })).toBeVisible()
+  return name
 }
 const nav = (page: Page, key: string) =>
   page.getByRole('navigation').getByRole('button', { name: key, exact: true }).click()
@@ -12,11 +17,13 @@ test('선수 생성 → 훈련 변경 → 첫 경기 직접 선택 → 재접속
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await page.goto('/')
+  await btn(page, '고등학교').click()
   await page.getByLabel('선수 이름').fill('강민재')
   await page.getByLabel('등번호').fill('23')
   await btn(page, 'SG').click()
   await btn(page, '신체 조건').click()
   await page.getByLabel('키 (cm)').fill('182')
+  await page.getByLabel('농구 경험').selectOption('엘리트')
   await btn(page, '커리어 시작').click()
   await expect(page.getByRole('heading', { name: '홈', exact: true })).toBeVisible()
   await expect(page.getByText('강민재', { exact: true }).first()).toBeVisible()
@@ -47,7 +54,7 @@ test('선수 생성 → 훈련 변경 → 첫 경기 직접 선택 → 재접속
   expect(errors).toEqual([])
 })
 test('복수 세이브 체크포인트 내보내기와 가져오기', async ({ page }) => {
-  await start(page)
+  const playerName = await start(page)
   await nav(page, '설정')
   await btn(page, '체크포인트 저장').click()
   await expect(btn(page, '체크포인트 복원')).toBeEnabled()
@@ -56,7 +63,7 @@ test('복수 세이브 체크포인트 내보내기와 가져오기', async ({ p
   const file = await download
   const path = await file.path()
   const json = JSON.parse(await readFile(path, 'utf8'))
-  expect(json.state.profile.name).toEqual('한지우')
+  expect(json.state.profile.name).toEqual(playerName)
   await btn(page, '체크포인트 복원').click()
   await expect(page.getByRole('heading', { name: '홈', exact: true })).toBeVisible()
   await nav(page, '설정')
@@ -96,7 +103,7 @@ test('모바일 메뉴와 모든 탭에서 페이지 폭이 넘치지 않는다'
   }
 })
 test('현재 자동 저장이 손상되면 시작 화면에서 이전 기록을 새 슬롯으로 복구한다', async ({ page }) => {
-  await start(page)
+  const playerName = await start(page)
   await nav(page, '설정')
   await btn(page, '체크포인트 저장').click()
   await expect(btn(page, '체크포인트 복원')).toBeEnabled()
@@ -125,7 +132,7 @@ test('현재 자동 저장이 손상되면 시작 화면에서 이전 기록을 
   const download = page.waitForEvent('download')
   await btn(page, '공개 기록 내보내기').click()
   const raw = JSON.parse(await readFile(await (await download).path(), 'utf8'))
-  expect(raw.player.name).toBe('한지우')
+  expect(raw.player.name).toBe(playerName)
   expect(raw.state).toBeUndefined()
   await nav(page, '설정')
   await expect(page.getByTestId('slot')).toHaveCount(2)
@@ -154,7 +161,7 @@ test('팀 훈련에서 직접 판단한 뒤 재접속하고 성장 그래프와 
   await expect(btn(page, '경기 시작')).toBeVisible()
 })
 test('은퇴 후 같은 리그에서 다음 선수를 시작하면 이전 세이브와 기록이 남는다', async ({ page }) => {
-  await start(page)
+  const playerName = await start(page)
   await btn(page, '하루 진행').click()
   await page.waitForFunction(() => !document.querySelector('[aria-busy="true"]'))
   await nav(page, '설정')
@@ -162,6 +169,12 @@ test('은퇴 후 같은 리그에서 다음 선수를 시작하면 이전 세이
   await btn(page, '은퇴 후 해설위원').click()
   await btn(page, '같은 세계에서 다음 선수 시작').click()
   await expect(page.getByLabel('시작 연도')).toHaveValue('2027')
+  const first = await page.getByLabel('선수 이름').inputValue()
+  await btn(page, '랜덤 프로필').click()
+  await expect(page.getByLabel('선수 이름')).not.toHaveValue(first)
+  await expect(page.getByLabel('시작 연도')).toHaveValue('2027')
+  await expect(page.getByLabel('시작 연도')).not.toBeEditable()
+  await expect(page.getByLabel('국적')).toHaveValue('미국')
   await page.getByLabel('선수 이름').fill('서하준')
   await btn(page, '커리어 시작').click()
   await expect(page.locator('.profile-copy')).toContainText('서하준')
@@ -171,5 +184,5 @@ test('은퇴 후 같은 리그에서 다음 선수를 시작하면 이전 세이
   await nav(page, '설정')
   await expect(page.getByTestId('slot')).toHaveCount(2)
   await btn(page, '열기').click()
-  await expect(page.locator('.profile-copy')).toContainText('한지우')
+  await expect(page.locator('.profile-copy')).toContainText(playerName)
 })

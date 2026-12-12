@@ -1,0 +1,28 @@
+{
+  "seed": "user-random-usa",
+  "count": 10000,
+  "starts": {
+    "pro": 2521,
+    "college": 2418,
+    "youth": 2488,
+    "high": 2573
+  },
+  "positions": {
+    "SG": 2071,
+    "C": 1923,
+    "PF": 2013,
+    "SF": 1984,
+    "PG": 2009
+  },
+  "cities": 50,
+  "names": 4127,
+  "rosters": 86,
+  "savedCareers": 40,
+  "seasons": 2,
+  "checked": {
+    "pro": 14,
+    "college": 11,
+    "youth": 5,
+    "high": 10
+  }
+}

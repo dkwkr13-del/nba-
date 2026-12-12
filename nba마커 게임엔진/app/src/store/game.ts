@@ -26,6 +26,7 @@ export const tabs = [
 export type Tab = (typeof tabs)[number]
 type Model = {
   generation?: boolean
+  startingNew?: boolean
   w?: PublicView
   id: string
   slots: Slot[]
@@ -89,7 +90,16 @@ export const useGame = create<Model>((set, get) => ({
   message: (info) => set({ info }),
   closeError: () => set({ error: '' }),
   newGame: () => {
-    set({ generation: false, w: undefined, id: '', drawer: false, tab: '홈', error: '', info: '' })
+    set({
+      startingNew: true,
+      generation: false,
+      w: undefined,
+      id: '',
+      drawer: false,
+      tab: '홈',
+      error: '',
+      info: '',
+    })
     try {
       localStorage.removeItem('court-slot')
     } catch {}
@@ -122,7 +132,7 @@ export const useGame = create<Model>((set, get) => ({
         try {
           localStorage.setItem('court-slot', res.id)
         } catch {}
-        set({ w, id: res.id, tab, drawer: false, generation: false })
+        set({ w, id: res.id, tab, drawer: false, generation: false, startingNew: false })
         if (req.kind !== 'act' || req.action.type === 'play') window.scrollTo(0, 0)
       }
       set({
@@ -136,7 +146,7 @@ export const useGame = create<Model>((set, get) => ({
     } catch (err) {
       set({ error: err instanceof Error ? err.message : '요청을 처리할 수 없습니다.' })
     } finally {
-      set({ busy: false, boot: false })
+      set({ busy: false })
     }
   },
   send: async (action) => {
@@ -150,12 +160,17 @@ export async function boot() {
   try {
     id = localStorage.getItem('court-slot') ?? ''
   } catch {}
-  if (id) await request({ kind: 'open', id })
-  if (!useGame.getState().w) {
-    const failed = !!useGame.getState().error
-    await request({ kind: 'list', id: '' })
-    if (failed && !useGame.getState().error)
-      useGame.setState({ error: '최근 세이브를 열 수 없어. 이전 저장이나 체크포인트에서 복원해 줘.' })
+  try {
+    if (id) await request({ kind: 'open', id })
+    if (!useGame.getState().w) {
+      const failed = !!useGame.getState().error
+      await request({ kind: 'list', id: '' })
+      if (failed && !useGame.getState().error)
+        useGame.setState({ error: '최근 세이브를 열 수 없어. 이전 저장이나 체크포인트에서 복원해 줘.' })
+    }
+  } finally {
+    // Recoverable slots must be available when the creation screen first mounts.
+    useGame.setState({ boot: false })
   }
 }
 export const useWorld = () => useGame((s) => s.w!)

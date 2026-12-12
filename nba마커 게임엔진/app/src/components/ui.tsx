@@ -34,11 +34,14 @@ export function Brand() {
   )
 }
 export function Poster({ number, name }: { number: number; name?: string }) {
+  const jerseyName = name?.trim().split(/\s+/).at(-1)?.toUpperCase()
   return (
     <div className="poster">
       <img src={art} alt="경기장으로 들어가는 농구 선수" />
       <div className="jersey">
-        <span>{name?.slice(0, 9)}</span>
+        <span className={jerseyName && jerseyName.length > 8 ? 'long-jersey' : ''}>
+          {jerseyName?.slice(0, 12)}
+        </span>
         <strong>{number}</strong>
       </div>
     </div>

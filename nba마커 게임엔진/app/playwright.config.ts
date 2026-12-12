@@ -14,7 +14,7 @@ export default defineConfig({
   },
   webServer: {
     command: process.env.PLAYWRIGHT_BUILD
-      ? 'npm run preview -- --host 127.0.0.1 --port 4381 --strictPort'
+      ? 'npm run preview -- --host 127.0.0.1 --port 4381 --strictPort --bypass-lock'
       : 'npm run dev -- --host 127.0.0.1 --port 4381 --strictPort --bypass-lock',
     url: 'http://127.0.0.1:4381',
     reuseExistingServer: !process.env.CI,

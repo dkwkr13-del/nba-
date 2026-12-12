@@ -166,7 +166,9 @@ export function Home() {
             <div className="kicker">
               {season(w.year)} · {t.league}
             </div>
-            <h2>{a.name}</h2>
+            <h2 className={/^[A-Za-z ]+$/.test(a.name) ? 'latin-player' : ''} title={a.name}>
+              {a.name}
+            </h2>
             <div className="player-path">
               <span>{a.pos}</span> · {a.age}세 · {w.rotation}
             </div>

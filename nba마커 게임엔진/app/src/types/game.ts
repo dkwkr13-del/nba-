@@ -25,6 +25,17 @@ export const builds = ['올라운더', '슈터', '슬래셔', '플레이메이�
 export type Build = (typeof builds)[number]
 export type Start = 'youth' | 'high' | 'college' | 'pro' | 'free'
 export type Difficulty = '성장' | '표준' | '도전'
+export const motivations = [
+  '형과 함께한 첫 일대일',
+  '친구들과 뛰던 동네 코트',
+  'TV로 본 파이널',
+  '체육 시간에 넣은 첫 슛',
+  '동네 코치의 권유',
+  '가족과 처음 본 프로 경기',
+  '여름 농구 캠프',
+  '학교 대표팀 선발전',
+] as const
+export const conditions = ['최상', '양호', '가벼운 피로'] as const
 export interface Profile {
   name: string
   country: string
@@ -45,6 +56,11 @@ export interface Profile {
   personality: '차분함' | '승부사' | '리더' | '자유로움'
   difficulty: Difficulty
   color: string
+  // Optional to preserve career files made before the profile generator.
+  startingTeam?: number
+  academics?: number
+  condition?: (typeof conditions)[number]
+  motivation?: (typeof motivations)[number]
 }
 export interface Ratings {
   off: number

@@ -4,9 +4,9 @@
 
 [실행 파일](play/COURTSIDE.html) · [플레이 가이드](docs/HOW_TO_PLAY.md) · [설계와 적용 범위](docs/ENGINE.md) · [검증 결과](docs/VERIFICATION.md) · [4.2 대조표](docs/REFERENCE_MAP.md)
 
-![한지우의 첫 고교 시즌 홈 화면](docs/screens/home1440.png)
+![미국 선수 랜덤 프로필 예시 · 클리블랜드 출신 15세 스몰 포워드](docs/screens/usa-start.png)
 
-[모바일 홈](docs/screens/home390.png) · [NBA 경기 중 선택과 박스스코어](docs/screens/nba-read.png) · [세 선수의 성장 경로](docs/results/paths.svg)
+[휴대폰에서 선수 만들기](docs/screens/usa-mobile.png) · [모바일 홈](docs/screens/home390.png) · [NBA 경기 중 선택과 박스스코어](docs/screens/nba-read.png) · [세 선수의 성장 경로](docs/results/paths.svg)
 
 ## 바로 시작하기
 
@@ -15,7 +15,9 @@
 3. **커리어 시작 → 다음 경기까지 → 직접 → 경기 시작** 순으로 선택한다. 첫날부터 뛰고 싶으면 **훈련 → 5대5 연습 시작**을 선택한다.
 4. 본인 선수만 조작한다. 공격과 수비에 참여할 때마다 전술 배치도와 남은 시간을 보고 선택한다. 경기 중에 자동 진행으로 바꿀 수 있다.
 
-기본값은 2026년 8월 1일, 14세 고교 포인트 가드다. 유소년, 고교, 대학, 프로 도전, 자유 설정 중에서 바꿀 수 있다. 1인칭은 내 선수의 선택권과 회고 시점을 뜻한다. 경기 화면은 2D 전술판과 텍스트를 쓴다.
+새 커리어를 열면 미국 국적 선수가 한 명 뽑힌다. 이름, 미국 출생지, 나이, 체격, 포지션, 첫 소속, 배경, 시작 연도와 난이도까지 모두 무작위다. **랜덤 프로필**을 누르면 다시 뽑고 **되돌리기**를 누르면 직전 선수로 돌아간다. 원하는 항목을 직접 바꾼 뒤 시작해도 된다. 저장된 선수가 있다면 **설정 → 새 커리어**에서 시작한다.
+
+**2026–27 NBA GM 로스터로 변경**을 누르면 뽑은 선수를 유지하면서 시작 연도를 바꾼다. 다른 연도의 NBA 명단은 가상이다. 1인칭은 내 선수의 선택권과 회고 시점을 뜻한다. 경기 화면은 2D 전술판과 텍스트를 쓴다.
 
 ## 커리어에서 할 수 있는 일
 
@@ -49,6 +51,7 @@ npm test
 npm run build
 npm run release:html
 npm run test:e2e
+npm run test:profiles
 npm run balance -- 50
 npm run test:matrix -- 30 4
 npm run test:paths -- 20

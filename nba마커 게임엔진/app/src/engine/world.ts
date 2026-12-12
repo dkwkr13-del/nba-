@@ -2,9 +2,10 @@ import { buildOffices } from './office'
 import { initialTraits } from './traits'
 import { track } from './progress'
 import { observeRatings } from './leagueArchive'
-import type { CareerState, Entry, Fixture, League, Profile, Contact, Contract, Athlete } from '../types/game'
-import { positions, builds } from '../types/game'
-import { rules, levels, signatures } from '../data/rules'
+import type { CareerState, Entry, Fixture, Profile, Contact, Contract, Athlete } from '../types/game'
+import { positions, builds, conditions, motivations } from '../types/game'
+import { entryLeague, entryTeam, initialEnergy, startRanges } from './profile'
+import { clubs, rules, levels, signatures } from '../data/rules'
 import data from '../data/league.json' with { type: 'json' }
 import { athlete, makeSkills, newWorld, translate, rotationRank } from './players'
 import { buildSchedule } from './schedule'
@@ -87,7 +88,11 @@ export function validateProfile(p: Profile, continuing = false) {
     bounded(p.number, 0, 99) &&
     positions.includes(p.pos) &&
     builds.includes(p.build) &&
-    ['youth', 'high', 'college', 'pro', 'free'].includes(p.start) &&
+    Object.hasOwn(startRanges, p.start) &&
+    (p.startingTeam === undefined || bounded(p.startingTeam, 0, clubs[entryLeague(p)].length - 1)) &&
+    (p.academics === undefined || bounded(p.academics, 0, 100)) &&
+    (p.condition === undefined || conditions.includes(p.condition)) &&
+    (p.motivation === undefined || motivations.includes(p.motivation)) &&
     ['오른손', '왼손', '양손'].includes(p.hand) &&
     ['차분함', '승부사', '리더', '자유로움'].includes(p.personality) &&
     p.hometown.length <= 24 &&
@@ -102,8 +107,7 @@ export function validateProfile(p: Profile, continuing = false) {
   const date = new Date(year + '-' + p.birthday + 'T00:00:00Z')
   if (!Number.isFinite(date.getTime()) || date.toISOString().slice(5, 10) !== p.birthday)
     throw Error('유효한 생일을 입력해 주세요.')
-  const ranges = { youth: [12, 13], high: [14, 17], college: [18, 21], pro: [19, 35], free: [12, 35] }
-  const [min, max] = ranges[p.start]
+  const [min, max] = startRanges[p.start]
   if (!bounded(p.age, min, max)) throw Error('시작 단계에 맞는 나이를 선택해 주세요.')
   return year
 }
@@ -115,16 +119,10 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
   if (carry && (!carry.retired || carry.day !== 0 || carry.year !== year))
     throw Error('은퇴 이후 새 시즌에서만 이어갈 수 있습니다.')
   const { teams, athletes, free } = carry ?? newWorld(seed, year)
-  const lg: League =
-    p.age < 14
-      ? 'U14'
-      : p.age < 18
-        ? 'HS'
-        : p.start === 'college' || (p.age < 21 && p.start !== 'pro')
-          ? 'NCAA'
-          : 'G'
+  const lg = entryLeague(p)
   const grade = lg === 'G' ? 1 : p.age - levels[lg] + 1
-  const team = lg + (lg === 'NCAA' ? 15 : 0)
+  const teamIndex = entryTeam(p)
+  const team = lg + teamIndex
   const club = teams[team]
   const initial =
     rules[lg].base +
@@ -157,7 +155,7 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
   a.until = contract.until
   athletes.me = a
   club.roster.push('me')
-  const rival = teams[lg + (lg === 'NCAA' ? 14 : 1)].roster[positions.indexOf(a.pos)]
+  const rival = teams[lg + (teamIndex % 2 ? teamIndex - 1 : teamIndex + 1)].roster[positions.indexOf(a.pos)]
   const friend = club.roster[(positions.indexOf(a.pos) + 1) % 5]
   const w: CareerState = {
     offices: carry?.offices ?? buildOffices(seed, year),
@@ -202,13 +200,13 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
     mastery: 0,
     weight: p.weight,
     wingspan: p.wingspan,
-    energy: 94,
+    energy: initialEnergy[p.condition ?? '양호'],
     stress: 15,
     confidence: 52,
     trust: 45,
     teamwork: 45,
     exposure: lg === 'G' ? 36 : lg === 'NCAA' ? 25 : 5,
-    academics: 75,
+    academics: p.academics ?? 75,
     fans: 82,
     health: { name: '', area: '', days: 0, duration: 0, limit: 0, rehab: '', history: [] },
     plan: ['슈팅', '수비', '웨이트', '패스', '돌파', p.age < 22 ? '학업' : '합동 훈련', '회복'],
@@ -286,7 +284,8 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
     w,
     '커리어',
     club.name + '에서 첫날',
-    `유니폼 등판을 손으로 쓸어 본다. ${p.number}번. ${p.hometown}에서부터 상상해 온 코트가 눈앞에 있다. 오늘부터 내 자리를 직접 만들어야 한다.`,
+    (p.motivation ? p.motivation + '. 내가 농구를 시작한 계기다. ' : '') +
+      `유니폼 등판을 손으로 쓸어 본다. ${p.number}번. ${p.hometown}에서부터 상상해 온 코트가 눈앞에 있다. 오늘부터 내 자리를 직접 만들어야 한다.`,
     true,
   )
   return w

@@ -14,6 +14,7 @@
     "release:html": "npm run standalone && node scripts/export-html.mjs",
     "check:rules": "node scripts/reference-map.mjs --check",
     "test:matrix": "node --import tsx scripts/career-matrix.ts",
+    "test:profiles": "node --import tsx scripts/random-profiles.ts",
     "test:paths": "node --import tsx scripts/path-sweep.ts",
     "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"server/**/*.ts\" \"scripts/*.{ts,mjs}\" \"tests/*.ts\" \"e2e/*.ts\" \"*.ts\" index.html"
   },
