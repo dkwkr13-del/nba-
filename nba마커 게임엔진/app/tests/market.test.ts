@@ -134,6 +134,19 @@ describe('선수의 소속과 계약', () => {
     }
   })
 })
+it('내 드래프트 평가는 숨은 잠재력 대신 출전 표본과 과거 측정 기록에 반응한다', async () => {
+  const { draftGrade } = await import('../src/engine/market')
+  const w = createCareer({ ...pro, age: 19 }, 'observe')
+  w.day = 280
+  w.season.gp = 24
+  player(w).potential = 70
+  const first = draftGrade(w)
+  player(w).potential = 96
+  w.talent.softCaps.three = 92
+  expect(draftGrade(w)).toBe(first)
+  w.measurements[0].overall -= 5
+  expect(draftGrade(w)).toBeGreaterThan(first)
+})
 it('노출도와 워크아웃만으로 평균 수준의 후보가 최상위 기량을 뛰어넘지 않는다', async () => {
   const { draftGrade } = await import('../src/engine/market')
   const w = createCareer({ ...pro, age: 19 }, 'board')

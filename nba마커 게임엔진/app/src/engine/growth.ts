@@ -1,8 +1,8 @@
 import type { CareerState, CourtChoice, Drill, Skill } from '../types/game'
 import { drills } from '../types/game'
-import { training } from '../data/rules'
+import { growthDomain, training, type GrowthDomain } from '../data/rules'
 import { clamp, rng, score, pick, round } from './math'
-import { player, gameDate, note, refreshRole, birthdayAge, today } from './world'
+import { player, gameDate, note, refreshRole, birthdayAge, today, yearDays } from './world'
 import { skillKeys, translate } from './players'
 
 export function changePlan(w: CareerState, plan: Drill[], intensity: number) {
@@ -13,14 +13,74 @@ export function changePlan(w: CareerState, plan: Drill[], intensity: number) {
 }
 export const weekday = (w: Pick<CareerState, 'year' | 'day'>, day = w.day) =>
   (new Date(Date.UTC(w.year, 7, day + 1)).getUTCDay() + 6) % 7
-const physical: Skill[] = ['speed', 'jump', 'stamina', 'power', 'dunk']
-function addSkill(w: CareerState, k: Skill, v: number) {
-  w.skills[k] = clamp(w.skills[k] + v, 5, Math.min(99, player(w).potential + 13))
+// Interpolate between actual birthdays, including leap days. A season starts
+// in August, so adding day/365 to the integer age would cause two jumps a year.
+export function ageInYears(w: CareerState) {
+  const now = Date.UTC(w.year, 7, 1 + w.day)
+  const [month, day] = w.profile.birthday.split('-').map(Number)
+  const birthday = (year: number) => Date.UTC(year, month - 1, day)
+  const y = new Date(now).getUTCFullYear()
+  const last = now < birthday(y) ? y - 1 : y
+  return last - w.birthYear + (now - birthday(last)) / (birthday(last + 1) - birthday(last))
+}
+
+// Annual learning units, not guaranteed rating gains. Strength and reading
+// remain trainable later than explosive movement.
+const ages = [12, 15, 18, 21, 24, 27, 30, 34, 39, 44]
+const learningCurves = {
+  burst: [4.2, 4.8, 4.4, 3.2, 1.8, 0.75, 0.32, 0.14, 0.08, 0.04],
+  strength: [3.6, 4.3, 4.8, 4.3, 2.9, 1.65, 0.86, 0.41, 0.2, 0.1],
+  technique: [4.6, 4.9, 4.5, 3.9, 2.6, 1.35, 0.84, 0.54, 0.32, 0.16],
+  reading: [3.8, 4.2, 4.3, 4.1, 3.1, 2.1, 1.49, 1.08, 0.72, 0.4],
+}
+function interpolate(age: number, domain: GrowthDomain) {
+  const curve = learningCurves[domain]
+  if (age <= ages[0]) return curve[0]
+  for (let i = 1; i < ages.length; i++) {
+    if (age <= ages[i]) {
+      const part = (age - ages[i - 1]) / (ages[i] - ages[i - 1])
+      return curve[i - 1] + part * (curve[i] - curve[i - 1])
+    }
+  }
+  return curve[curve.length - 1]
+}
+const maturation = (age: number, growthAge: number) => 1 + 0.32 * Math.exp(-((age - growthAge) ** 2) / 3.2)
+export function ageCurve(age: number, peak: number, growthAge: number) {
+  const delay = (peak - 28.5) * 0.48 * clamp((age - 19) / 7, 0, 1)
+  const spurt = maturation(age, growthAge)
+  function domain(key: GrowthDomain, onset: number, decline: number, boost = 1) {
+    const training = interpolate(age - delay, key) * boost
+    return {
+      training,
+      game: clamp(0.18 + training * 0.21, 0.2, 1.08),
+      decline: Math.max(0, age - peak - onset) * decline,
+    }
+  }
+  return {
+    burst: domain('burst', -1, 0.6, spurt),
+    strength: domain('strength', 1, 0.39, 1 + (spurt - 1) * 0.6),
+    technique: domain('technique', 1.5, 0.18),
+    reading: domain('reading', 4, 0.06),
+  }
+}
+
+// Diminishing returns on positive work only. Aging remains an independent loss.
+export const softCapFactor = (skill: number, softCap: number) =>
+  0.045 + 1.035 / (1 + Math.exp((skill - softCap + 4) / 4))
+function addSkill(w: CareerState, k: Skill, earned: number, decline = 0) {
+  const current = w.skills[k]
+  const gain = earned * softCapFactor(current, w.talent.softCaps[k])
+  const room = Math.max(0, 99 - current)
+  w.skills[k] = Math.max(Math.min(5, current), current + Math.min(gain, room) - decline)
 }
 export function practice(w: CareerState, override?: Drill) {
   const a = player(w)
   a.age = birthdayAge(w)
   if (w.retired) return
+  const age = ageInYears(w)
+  const curve = ageCurve(age, a.peak, w.growthAge)
+  const daysInSeason = yearDays(w.year)
+  const talent = w.talent
   const r = rng(w.seed, 'practice', w.year, w.day)
   const before = score(a.r)
   const hurt = w.health.days > 0
@@ -34,7 +94,8 @@ export function practice(w: CareerState, override?: Drill) {
   const scale = (w.intensity === 1 ? 0.72 : w.intensity === 2 ? 1 : 1.22) * (w.playedToday ? 0.44 : 1)
   const load = (rest ? 0 : light ? 4 : 9) * scale
   w.workload = round(clamp(w.workload * 0.86 + load, 0, 130))
-  w.energy = round(clamp(w.energy + (rest ? 19 : 11.5) - load - (w.workload > 70 ? 4 : 0)))
+  const recovery = talent.recoveryRate * clamp(1 - Math.max(0, age - a.peak) * 0.014, 0.76, 1)
+  w.energy = round(clamp(w.energy + (rest ? 19 : 11.5) * recovery - load - (w.workload > 70 ? 4 : 0)))
   w.stress = round(clamp(w.stress + (rest ? -5 : w.energy < 50 ? 4 : scale - 0.84), 0, 100))
   if (focus === '가족') w.contacts[0].bond = clamp(w.contacts[0].bond + 2)
   if (focus === '학업') w.academics = clamp(w.academics + 2.7)
@@ -61,12 +122,8 @@ export function practice(w: CareerState, override?: Drill) {
       )
     }
   }
-  const age = a.age + w.day / 365
-  const gap = a.potential - before
-  const ceiling = clamp(gap / 12, 0.03, 1.08)
-  const growth = a.age < 18 ? 4.65 : a.age < 22 ? 3.9 : a.age < 25 ? 2.45 : a.age < a.peak ? 0.9 : 0.18
   const learning =
-    ceiling *
+    talent.learningRate *
     (w.difficulty === '성장' ? 1.14 : w.difficulty === '도전' ? 0.93 : 1) *
     (w.trainer ? 1.1 : 1) *
     (w.camp ? 1.09 : 1) *
@@ -74,21 +131,25 @@ export function practice(w: CareerState, override?: Drill) {
     (0.9 + w.skills.discipline * 0.0016) *
     (1 - w.stress * 0.002) *
     (hurt ? 0.26 : 1)
-  const progress = (growth * learning) / 365
-  const maturation = a.age < 19 ? 1 + 0.36 * Math.cos((age - w.growthAge) * 0.92) : 1
   const selected = training[focus]
+  // A lighter day can consolidate recent training or game work. Schoolwork
+  // can still improve discipline, and a teenager can physically mature at rest.
+  const recentWork = rest ? clamp(w.workload / 24, 0, 1) : 1
+  const naturalGrowth = 0.48 * clamp((20 - age) / 3, 0, 1)
   for (const k of skillKeys) {
-    const motor = physical.includes(k)
-    const decay =
-      (Math.max(0, a.age - a.peak) * (motor ? 0.66 : ['read', 'lead', 'focus'].includes(k) ? 0.05 : 0.21)) /
-      365
-    const practiceGain = selected.includes(k) ? Math.min(4.6, 15 / selected.length) * scale : 0
-    const delta = progress * (0.72 + practiceGain) * (motor ? maturation : 1) * (0.65 + r() * 0.7) - decay
-    addSkill(w, k, delta)
+    const group = growthDomain[k]
+    const rate = curve[group]
+    const foundation =
+      group === 'burst' || group === 'strength' ? Math.max(recentWork, naturalGrowth) : recentWork
+    const practiceGain = selected.includes(k)
+      ? Math.min(4.6, 15 / selected.length) * scale * talent.practiceResponse
+      : 0
+    const gain = rate.training * learning * (0.72 * foundation + practiceGain) * (0.65 + r() * 0.7)
+    addSkill(w, k, gain / daysInSeason, (rate.decline * talent.agingSensitivity) / daysInSeason)
   }
   if (a.age < 20 && a.height < w.targetHeight) {
     const days = Math.max(1, Math.round((20 - a.age) * 365))
-    if (r() < clamp(((w.targetHeight - a.height) * maturation) / days, 0, 1)) {
+    if (r() < clamp(((w.targetHeight - a.height) * maturation(age, w.growthAge)) / days, 0, 1)) {
       a.height++
       w.wingspan++
       w.weight = round(clamp(w.weight + 0.55, 35, 165))
@@ -143,16 +204,17 @@ const transfer: Partial<Record<CourtChoice, Skill[]>> = {
 }
 export function developAfterGame(w: CareerState, usage: Partial<Record<CourtChoice, number>>, sec: number) {
   const me = player(w)
-  if (!sec) return
-  const scale = clamp((me.potential - score(me.r)) / 12, 0.015, 1) * (me.age < 24 ? 1 : 0.28)
+  if (!(sec > 0) || w.retired || w.health.days) return
+  const curve = ageCurve(ageInYears(w), me.peak, w.growthAge)
+  const scale = w.talent.gameTransfer * w.talent.learningRate
+  const gain = (key: Skill, value: number) => addSkill(w, key, value * scale * curve[growthDomain[key]].game)
   for (const [action, n] of Object.entries(usage)) {
     const keys = transfer[action as CourtChoice] ?? []
-    const impact = 0.018 * Math.sqrt(n) * scale
-    for (const k of keys) addSkill(w, k, impact)
+    const impact = 0.018 * Math.sqrt(n)
+    for (const k of keys) gain(k, impact)
     if (action === '시그니처') w.mastery = clamp(w.mastery + 0.12 * Math.sqrt(n))
   }
-  for (const key of ['read', 'focus', 'stamina', 'offball'] as Skill[])
-    addSkill(w, key, clamp(sec / 30000, 0, 0.06) * scale)
+  for (const key of ['read', 'focus', 'stamina', 'offball'] as Skill[]) gain(key, clamp(sec / 30000, 0, 0.06))
   me.r = translate(w.skills)
 }
 export function injury(w: CareerState, name: string, area: string, duration: number) {
@@ -186,7 +248,7 @@ export function checkInjury(w: CareerState) {
   if (w.pending || w.retired || w.health.days || w.day > 320) return
   const r = rng(w.seed, 'injury', today(w))
   const chance =
-    (w.playedToday ? 0.006 : 0.00036) *
+    ((w.playedToday ? 0.006 : 0.00036) / w.talent.durability) *
     (1 +
       Math.max(0, w.workload - 58) * 0.035 +
       Math.max(0, 50 - w.energy) * 0.036 +

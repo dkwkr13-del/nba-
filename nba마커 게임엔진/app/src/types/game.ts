@@ -442,6 +442,7 @@ export interface CareerState extends WorldState {
   techniques: Record<string, number>
   targetHeight: number
   growthAge: number
+  talent: import('../engine/talent').Talent
   skills: Record<Skill, number>
   signature: string
   mastery: number

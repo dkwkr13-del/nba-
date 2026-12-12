@@ -8,11 +8,12 @@ import { entryLeague, entryTeam, initialEnergy, startRanges } from './profile'
 import { clubs, rules, levels, signatures } from '../data/rules'
 import data from '../data/league.json' with { type: 'json' }
 import { athlete, makeSkills, newWorld, translate, rotationRank } from './players'
+import { createTalent, samplePotential } from './talent'
 import { buildSchedule } from './schedule'
 import { clamp, pick, rng, score, stats } from './math'
 export { defaults } from '../data/rules'
 
-export const VERSION = 580
+export const VERSION = 581
 export const player = (w: CareerState) => w.athletes.me
 export const gameDate = (w: Pick<CareerState, 'year' | 'day'>, day = w.day) =>
   new Date(Date.UTC(w.year, 7, 1 + day)).toISOString().slice(0, 10)
@@ -134,11 +135,8 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
   const skills = makeSkills(p, initial, r)
   a.r = translate(skills)
   a.height = p.height
-  a.potential = clamp(
-    Math.round(67 + r() * 28 + (p.experience === '엘리트' ? 4 : 0) + (p.difficulty === '성장' ? 5 : 0)),
-    score(a.r) + 2,
-    99,
-  )
+  a.potential = samplePotential(score(a.r), p.experience, r())
+  const generation = carry ? carry.legacy.length + 1 : 0
   const targetHeight = clamp(a.height + Math.round(Math.max(0, 19 - p.age) * (1 + r() * 2.8)), a.height, 235)
   const registration = lg === 'HS' ? 5 - grade : lg === 'U14' ? 3 - grade : 1
   const annual = lg === 'G' ? 45000 : 0
@@ -195,6 +193,7 @@ export function createCareer(profile: Profile, seed: string, carry?: CareerState
     techniques: {},
     targetHeight,
     growthAge: 15 + r() * 3,
+    talent: createTalent(seed, year, generation, a.potential, skills),
     skills,
     signature: pick(r, signatures),
     mastery: 0,
@@ -296,7 +295,7 @@ export function publicAthlete(w: CareerState, a: Athlete) {
   return { ...visible, r: observeRatings(w, a) }
 }
 export function project(w: CareerState) {
-  const { seed, targetHeight, growthAge, athletes, free, draftBoard, teams, nominees, ...state } = w
+  const { seed, targetHeight, growthAge, talent, athletes, free, draftBoard, teams, nominees, ...state } = w
   const players = Object.fromEntries(Object.values(athletes).map((a) => [a.id, publicAthlete(w, a)]))
   const visible = Object.fromEntries(Object.values(teams).map(({ youth, ...t }) => [t.id, t]))
   return {

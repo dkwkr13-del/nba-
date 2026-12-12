@@ -1,0 +1,170 @@
+{
+  "prior": {
+    "seed": "talent-prior",
+    "current": 43,
+    "experience": "학교 대표",
+    "count": 10000,
+    "mean": 80,
+    "min": 60.4,
+    "max": 98.88,
+    "lowerBounds": [
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95
+    ],
+    "histogram": [
+      289,
+      949,
+      1537,
+      2143,
+      2271,
+      1611,
+      945,
+      255
+    ]
+  },
+  "softCap": [
+    {
+      "value": 60,
+      "after": 60.05359780835085,
+      "game": 60.106584418426124
+    },
+    {
+      "value": 72,
+      "after": 72.018116906889,
+      "game": 72.03600358706751
+    },
+    {
+      "value": 80,
+      "after": 80.00527144039246,
+      "game": 80.01048733709163
+    },
+    {
+      "value": 85,
+      "after": 85.00333679689469,
+      "game": 85.00663993353645
+    },
+    {
+      "value": 93,
+      "after": 93.00263299056726,
+      "game": 93.00523987176858
+    },
+    {
+      "value": 99,
+      "after": 99,
+      "game": 99
+    }
+  ],
+  "control": {
+    "trials": 32,
+    "weekly": [
+      "슈팅",
+      "수비",
+      "웨이트",
+      "패스",
+      "돌파",
+      "전술 영상",
+      "회복"
+    ],
+    "initial": 60,
+    "prior": 82,
+    "year": 2026
+  },
+  "annual": [
+    {
+      "age": 12,
+      "changes": {
+        "burst": 5.54,
+        "strength": 4.54,
+        "technique": 5.26,
+        "reading": 4.74
+      }
+    },
+    {
+      "age": 15,
+      "changes": {
+        "burst": 7.28,
+        "strength": 5.98,
+        "technique": 5.47,
+        "reading": 5.16
+      }
+    },
+    {
+      "age": 18,
+      "changes": {
+        "burst": 5.96,
+        "strength": 6.09,
+        "technique": 4.99,
+        "reading": 5.22
+      }
+    },
+    {
+      "age": 21,
+      "changes": {
+        "burst": 3.84,
+        "strength": 4.96,
+        "technique": 4.21,
+        "reading": 4.83
+      }
+    },
+    {
+      "age": 24,
+      "changes": {
+        "burst": 2.15,
+        "strength": 3.34,
+        "technique": 2.78,
+        "reading": 3.65
+      }
+    },
+    {
+      "age": 27,
+      "changes": {
+        "burst": 0.68,
+        "strength": 1.91,
+        "technique": 1.51,
+        "reading": 2.52
+      }
+    },
+    {
+      "age": 30,
+      "changes": {
+        "burst": -1.27,
+        "strength": 0.62,
+        "technique": 0.82,
+        "reading": 1.81
+      }
+    },
+    {
+      "age": 33,
+      "changes": {
+        "burst": -3.27,
+        "strength": -0.89,
+        "technique": 0.08,
+        "reading": 1.36
+      }
+    },
+    {
+      "age": 36,
+      "changes": {
+        "burst": -5.16,
+        "strength": -2.28,
+        "technique": -0.64,
+        "reading": 0.9
+      }
+    },
+    {
+      "age": 39,
+      "changes": {
+        "burst": -7.01,
+        "strength": -3.6,
+        "technique": -1.32,
+        "reading": 0.45
+      }
+    }
+  ]
+}

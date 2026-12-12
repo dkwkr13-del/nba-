@@ -26,7 +26,6 @@ for (let sample = 0; sample < n; sample++) {
       sample,
       player: w.profile.pos,
       ovr: score(player(w).r),
-      potential: player(w).potential,
       estimate,
       pick: w.drafted,
       mvp: w.nbaYears[0].leaders.pts[0],

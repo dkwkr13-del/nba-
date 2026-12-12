@@ -127,7 +127,10 @@ export function draftGrade(w: CareerState) {
   const base = score(me.r)
   const translation = clamp((rules[w.teams[w.team].league].base - 61) * 0.08, -1, 1)
   const performance = clamp((production - 17) * 0.19, -2, 3.5) * sample
-  const scouting = clamp((me.potential - base) * 0.12, 0, 3)
+  // Teams can credit observed progress, never inspect the user's talent roll.
+  const day = today(w)
+  const prior = w.measurements.findLast((m) => m.day <= day - 365) ?? w.measurements[0]
+  const scouting = clamp((base - prior.overall) * 0.35, 0, 3) * sample * clamp((day - prior.day) / 180, 0, 1)
   return round(
     base +
       scouting +

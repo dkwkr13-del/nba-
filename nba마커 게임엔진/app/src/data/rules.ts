@@ -60,6 +60,46 @@ export const skills: Record<Skill, string> = {
   lead: '리더십',
   discipline: '자기관리',
 }
+// Each skill belongs to exactly one aging curve, independently of its rating weights.
+export const growthLabels = {
+  burst: '순발력',
+  strength: '힘과 지구력',
+  technique: '기술',
+  reading: '판단과 멘탈',
+}
+export type GrowthDomain = keyof typeof growthLabels
+export const growthDomain: Record<Skill, GrowthDomain> = {
+  speed: 'burst',
+  jump: 'burst',
+  dunk: 'burst',
+  power: 'strength',
+  stamina: 'strength',
+  contact: 'strength',
+  box: 'strength',
+  rebound: 'strength',
+  ft: 'technique',
+  mid: 'technique',
+  three: 'technique',
+  pull: 'technique',
+  deep: 'technique',
+  lay: 'technique',
+  float: 'technique',
+  post: 'technique',
+  handle: 'technique',
+  weak: 'technique',
+  accuracy: 'technique',
+  on: 'technique',
+  steal: 'technique',
+  block: 'technique',
+  vision: 'reading',
+  help: 'reading',
+  read: 'reading',
+  offball: 'reading',
+  focus: 'reading',
+  clutch: 'reading',
+  lead: 'reading',
+  discipline: 'reading',
+}
 export const training: Record<Drill, Skill[]> = {
   슈팅: ['ft', 'mid', 'three', 'pull', 'deep'],
   돌파: ['lay', 'dunk', 'contact', 'float', 'post'],

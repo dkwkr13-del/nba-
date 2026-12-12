@@ -4,6 +4,7 @@ import { traitKeys } from '../engine/traits'
 import { signatures } from '../data/rules'
 import { validClaims } from '../engine/office'
 import { skillKeys } from '../engine/players'
+import { createTalent, validTalent } from '../engine/talent'
 import { VERSION, gameDate, yearDays, validateProfile } from '../engine/world'
 import { validateBox } from '../engine/match'
 import { hash, stats } from '../engine/math'
@@ -64,6 +65,13 @@ export function validateSave(w: CareerState) {
     !Array.isArray(w.schedule) ||
     !w.teams[w.team] ||
     !w.athletes.me ||
+    !Number.isFinite(w.athletes.me.potential) ||
+    w.athletes.me.potential < 0 ||
+    w.athletes.me.potential > 99 ||
+    !Number.isFinite(w.athletes.me.peak) ||
+    !Number.isFinite(w.growthAge) ||
+    !Number.isFinite(w.targetHeight) ||
+    !validTalent(w.talent) ||
     !Number.isFinite(w.wallet.cash) ||
     w.plan.length !== 7 ||
     (w.match && w.pending)
@@ -192,8 +200,29 @@ async function decode(raw: string): Promise<CareerState> {
     (await checksum(JSON.stringify(file.state), file.checksum.split(':')[0])) !== file.checksum
   )
     throw Error('세이브 무결성 확인에 실패했습니다.')
-  validateSave(file.state)
-  return file.state
+  // Verify the original envelope first. Importing an old slot creates no writes
+  // until the usual commit, and does not reroll the athlete or alter history.
+  const state: CareerState = file.state
+  if (state.version === 580) {
+    const initial = state.measurements?.[0]?.skills
+    if (
+      !initial ||
+      !skillKeys.every((k) => Number.isFinite(initial[k])) ||
+      !state.athletes?.me ||
+      !Array.isArray(state.legacy)
+    )
+      throw Error(error)
+    state.talent = createTalent(
+      state.seed,
+      state.profile.year,
+      state.legacy.length,
+      state.athletes.me.potential,
+      initial,
+    )
+    state.version = VERSION
+  }
+  validateSave(state)
+  return state
 }
 export async function pack(w: CareerState) {
   const raw = await envelope(w)

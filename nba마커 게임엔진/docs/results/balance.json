@@ -32,10 +32,10 @@
     "payroll": 1.11,
     "injuries": 0,
     "draft": "",
-    "raw": 1808261,
-    "packed": 229707,
-    "parseMs": 203.72,
-    "seconds": 1.22
+    "raw": 1807900,
+    "packed": 229623,
+    "parseMs": 198.99,
+    "seconds": 1.6
   },
   {
     "seed": "east-26",
@@ -46,269 +46,269 @@
     "three": 35.56,
     "age": 19,
     "level": "NCAA",
-    "ovr": 72,
+    "ovr": 69,
     "gp": 29,
     "positions": [
-      85,
-      97,
-      92,
-      79,
+      82,
+      100,
+      90,
+      83,
       77
     ],
-    "year3": 46,
+    "year3": 48,
     "year5": null,
     "year10": null,
     "claims": 0,
     "trades": 9,
     "taxTeams": 4,
     "missed": 1,
-    "players": 430,
-    "mean": 79.16,
-    "avgAge": 25.8,
-    "youth": 93,
-    "old": 25,
-    "payroll": 1.08,
+    "players": 432,
+    "mean": 79.04,
+    "avgAge": 25.83,
+    "youth": 89,
+    "old": 26,
+    "payroll": 1.09,
     "injuries": 3,
     "draft": "",
-    "raw": 2079343,
-    "packed": 276618,
-    "parseMs": 164.16,
-    "seconds": 3.91
+    "raw": 2049074,
+    "packed": 273178,
+    "parseMs": 294.41,
+    "seconds": 4.99
   },
   {
     "seed": "east-26",
     "i": 10,
     "year": 2035,
-    "ppg": 111.09,
-    "fg": 47.1,
-    "three": 35.17,
+    "ppg": 111.94,
+    "fg": 47.19,
+    "three": 35.59,
     "age": 24,
     "level": "NBA",
-    "ovr": 86,
+    "ovr": 83,
     "gp": 69,
     "positions": [
-      95,
-      91,
-      91,
-      65,
-      84
+      83,
+      94,
+      89,
+      79,
+      83
     ],
-    "year3": 43,
-    "year5": 23,
+    "year3": 45,
+    "year5": 20,
     "year10": null,
     "claims": 0,
     "trades": 19,
-    "taxTeams": 1,
+    "taxTeams": 2,
     "missed": 13,
-    "players": 426,
-    "mean": 79.31,
+    "players": 428,
+    "mean": 79.22,
     "avgAge": 25.78,
-    "youth": 104,
-    "old": 28,
-    "payroll": 1.07,
-    "injuries": 6,
-    "draft": "2033년 1순위 · BKN",
-    "raw": 2354524,
-    "packed": 322153,
-    "parseMs": 246.13,
-    "seconds": 8.8
+    "youth": 107,
+    "old": 24,
+    "payroll": 1.09,
+    "injuries": 5,
+    "draft": "2033년 6순위 · NYK",
+    "raw": 2389044,
+    "packed": 324609,
+    "parseMs": 203.13,
+    "seconds": 9.64
   },
   {
     "seed": "east-26",
     "i": 20,
     "year": 2045,
-    "ppg": 110.42,
-    "fg": 46.72,
-    "three": 34.6,
+    "ppg": 111.74,
+    "fg": 47.2,
+    "three": 35.73,
     "age": 34,
     "level": "NBA",
-    "ovr": 80,
-    "gp": 62,
+    "ovr": 81,
+    "gp": 63,
     "positions": [
+      84,
       102,
-      80,
-      96,
-      78,
-      77
+      79,
+      85,
+      81
     ],
-    "year3": 41,
-    "year5": 27,
-    "year10": 8,
+    "year3": 45,
+    "year5": 31,
+    "year10": 20,
     "claims": 0,
-    "trades": 37,
-    "taxTeams": 5,
-    "missed": 20,
-    "players": 433,
-    "mean": 78.88,
-    "avgAge": 25.93,
+    "trades": 33,
+    "taxTeams": 2,
+    "missed": 19,
+    "players": 431,
+    "mean": 78.93,
+    "avgAge": 25.81,
     "youth": 108,
-    "old": 31,
-    "payroll": 1.12,
-    "injuries": 17,
-    "draft": "2033년 1순위 · BKN",
-    "raw": 3015108,
-    "packed": 419495,
-    "parseMs": 205.09,
-    "seconds": 16.98
+    "old": 22,
+    "payroll": 1.11,
+    "injuries": 13,
+    "draft": "2033년 6순위 · NYK",
+    "raw": 3013632,
+    "packed": 417641,
+    "parseMs": 194.27,
+    "seconds": 16.89
   },
   {
     "seed": "east-26",
     "i": 30,
     "year": 2055,
-    "ppg": 112.1,
-    "fg": 47.16,
-    "three": 34.73,
+    "ppg": 112.35,
+    "fg": 47.01,
+    "three": 35.25,
     "age": 44,
     "level": "retired",
-    "ovr": 74,
+    "ovr": 76,
     "gp": 0,
     "positions": [
-      90,
-      90,
-      85,
-      82,
+      92,
+      92,
+      86,
+      78,
       81
     ],
-    "year3": 41,
-    "year5": 25,
+    "year3": 39,
+    "year5": 36,
     "year10": 19,
-    "claims": 1,
-    "trades": 51,
-    "taxTeams": 5,
+    "claims": 0,
+    "trades": 54,
+    "taxTeams": 4,
     "missed": 0,
-    "players": 428,
-    "mean": 78.79,
-    "avgAge": 26,
-    "youth": 116,
-    "old": 27,
-    "payroll": 1.07,
-    "injuries": 19,
-    "draft": "2033년 1순위 · BKN",
-    "raw": 3266969,
-    "packed": 471259,
-    "parseMs": 166.77,
-    "seconds": 22.37
+    "players": 429,
+    "mean": 78.78,
+    "avgAge": 25.74,
+    "youth": 114,
+    "old": 20,
+    "payroll": 1.08,
+    "injuries": 15,
+    "draft": "2033년 6순위 · NYK",
+    "raw": 3334277,
+    "packed": 479759,
+    "parseMs": 217.21,
+    "seconds": 22.67
   },
   {
     "seed": "east-26",
     "i": 50,
     "year": 2075,
-    "ppg": 111.57,
-    "fg": 46.8,
-    "three": 34.66,
+    "ppg": 111.97,
+    "fg": 47.01,
+    "three": 34.61,
     "age": 64,
     "level": "retired",
-    "ovr": 74,
+    "ovr": 76,
     "gp": 0,
     "positions": [
-      89,
-      101,
-      73,
-      83,
+      96,
+      90,
+      84,
+      74,
       83
     ],
-    "year3": 44,
-    "year5": 31,
-    "year10": 21,
+    "year3": 42,
+    "year5": 27,
+    "year10": 17,
     "claims": 0,
-    "trades": 99,
-    "taxTeams": 3,
+    "trades": 88,
+    "taxTeams": 4,
     "missed": 0,
-    "players": 429,
-    "mean": 78.6,
-    "avgAge": 25.75,
-    "youth": 119,
-    "old": 27,
-    "payroll": 1.06,
-    "injuries": 19,
-    "draft": "2033년 1순위 · BKN",
-    "raw": 3723246,
-    "packed": 571156,
-    "parseMs": 238.69,
-    "seconds": 31.04
+    "players": 427,
+    "mean": 78.93,
+    "avgAge": 26.01,
+    "youth": 98,
+    "old": 25,
+    "payroll": 1.05,
+    "injuries": 15,
+    "draft": "2033년 6순위 · NYK",
+    "raw": 3787106,
+    "packed": 579408,
+    "parseMs": 197.95,
+    "seconds": 31.82
   },
   {
     "seed": "east-26",
     "summary": {
       "teamPoints": [
-        109.9,
-        111.7,
+        111.08,
+        112.1,
         113
       ],
       "fg": [
         46.04,
-        46.9,
+        47,
         47.46
       ],
       "three": [
-        34.6,
-        34.98,
-        35.66
+        34.59,
+        35.22,
+        35.73
       ],
       "payroll": [
         1.01,
         1.07,
-        1.13
+        1.11
       ],
       "taxTeams": [
         0,
-        3.56,
+        3.66,
         13
       ],
       "rosterSize": [
-        424,
-        429.34,
+        423,
+        429.04,
         439
       ],
       "positionRange": [
         [
-          73,
-          88.04,
+          78,
+          89.46,
+          104
+        ],
+        [
+          80,
+          91.96,
           102
         ],
         [
-          78,
-          90.24,
-          101
+          72,
+          82.46,
+          96
         ],
         [
           73,
-          89.96,
-          99
-        ],
-        [
-          62,
-          79.92,
-          100
+          84.12,
+          98
         ],
         [
           67,
-          81.18,
-          89
+          81.04,
+          91
         ]
       ],
       "age": [
-        25.54,
-        25.87,
-        26.13
+        25.53,
+        25.88,
+        26.18
       ],
-      "missed": 88,
-      "settled": 99,
+      "missed": 69,
+      "settled": 88,
       "cohorts": [
         [
-          36,
-          43.09,
+          39,
+          43.47,
           49
         ],
         [
-          23,
-          28.24,
-          35
+          20,
+          27.87,
+          36
         ],
         [
-          8,
-          17.2,
-          25
+          10,
+          17.63,
+          28
         ]
       ]
     },
@@ -320,23 +320,28 @@
       ],
       [
         "HS",
-        54,
+        53,
         27
       ],
       [
         "HS",
-        61,
+        59,
         28
       ],
       [
         "HS",
-        67,
+        64,
         27
       ],
       [
         "NCAA",
-        72,
+        69,
         29
+      ],
+      [
+        "NCAA",
+        73,
+        30
       ],
       [
         "NCAA",
@@ -344,74 +349,74 @@
         30
       ],
       [
-        "NCAA",
+        "NBA",
+        80,
+        41
+      ],
+      [
+        "NBA",
         81,
-        30
+        79
       ],
       [
         "NBA",
         83,
-        82
-      ],
-      [
-        "NBA",
-        85,
-        76
-      ],
-      [
-        "NBA",
-        86,
         69
       ],
       [
         "NBA",
-        86,
+        84,
         77
       ],
       [
         "NBA",
-        87,
+        84,
         83
       ],
       [
         "NBA",
-        87,
-        82
-      ],
-      [
-        "NBA",
-        86,
-        77
-      ],
-      [
-        "NBA",
-        86,
+        85,
         82
       ],
       [
         "NBA",
         85,
-        65
-      ],
-      [
-        "NBA",
-        84,
-        78
-      ],
-      [
-        "NBA",
-        83,
-        74
-      ],
-      [
-        "NBA",
-        82,
         82
       ],
       [
         "NBA",
+        85,
+        82
+      ],
+      [
+        "NBA",
+        85,
+        64
+      ],
+      [
+        "NBA",
+        84,
+        82
+      ],
+      [
+        "NBA",
+        83,
+        81
+      ],
+      [
+        "NBA",
+        82,
+        81
+      ],
+      [
+        "NBA",
+        81,
+        63
+      ],
+      [
+        "NBA",
         80,
-        62
+        82
       ],
       [
         "NBA",
@@ -421,146 +426,141 @@
       [
         "NBA",
         76,
-        82
-      ],
-      [
-        "NBA",
-        74,
-        67
+        72
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ],
       [
         "retired",
-        74,
+        76,
         0
       ]
     ],
@@ -601,10 +601,10 @@
     "payroll": 1.16,
     "injuries": 0,
     "draft": "",
-    "raw": 1649706,
-    "packed": 210632,
-    "parseMs": 86.02,
-    "seconds": 0.64
+    "raw": 1650637,
+    "packed": 210959,
+    "parseMs": 83.86,
+    "seconds": 0.74
   },
   {
     "seed": "west-26",
@@ -615,7 +615,7 @@
     "three": 35.21,
     "age": 17,
     "level": "HS",
-    "ovr": 72,
+    "ovr": 70,
     "gp": 28,
     "positions": [
       102,
@@ -639,179 +639,179 @@
     "payroll": 1.11,
     "injuries": 2,
     "draft": "",
-    "raw": 2044269,
-    "packed": 272758,
-    "parseMs": 110.14,
-    "seconds": 2.93
+    "raw": 2045450,
+    "packed": 272442,
+    "parseMs": 126.44,
+    "seconds": 3.34
   },
   {
     "seed": "west-26",
     "i": 10,
     "year": 2035,
-    "ppg": 110.95,
-    "fg": 47.33,
-    "three": 35.67,
+    "ppg": 109.96,
+    "fg": 46.99,
+    "three": 35.25,
     "age": 22,
     "level": "NBA",
-    "ovr": 84,
+    "ovr": 82,
     "gp": 82,
     "positions": [
       101,
-      84,
-      85,
-      86,
-      69
+      79,
+      90,
+      82,
+      75
     ],
-    "year3": 42,
-    "year5": 28,
+    "year3": 37,
+    "year5": 26,
     "year10": null,
     "claims": 0,
     "trades": 12,
-    "taxTeams": 1,
-    "missed": 0,
-    "players": 425,
-    "mean": 79.32,
-    "avgAge": 25.72,
-    "youth": 118,
+    "taxTeams": 2,
+    "missed": 7,
+    "players": 427,
+    "mean": 79.31,
+    "avgAge": 25.79,
+    "youth": 119,
     "old": 24,
-    "payroll": 1.05,
-    "injuries": 6,
-    "draft": "2033년 1순위 · LAC",
-    "raw": 2452175,
-    "packed": 332445,
-    "parseMs": 154.21,
-    "seconds": 6.23
+    "payroll": 1.06,
+    "injuries": 7,
+    "draft": "2033년 4순위 · MIL",
+    "raw": 2420529,
+    "packed": 328277,
+    "parseMs": 165.95,
+    "seconds": 6.71
   },
   {
     "seed": "west-26",
     "i": 20,
     "year": 2045,
-    "ppg": 109.99,
-    "fg": 47.04,
-    "three": 35.27,
+    "ppg": 110.26,
+    "fg": 47.26,
+    "three": 35.53,
     "age": 32,
     "level": "NBA",
     "ovr": 84,
     "gp": 82,
     "positions": [
-      93,
-      87,
-      86,
+      105,
       84,
-      79
+      89,
+      77,
+      80
     ],
-    "year3": 43,
-    "year5": 36,
-    "year10": 15,
+    "year3": 40,
+    "year5": 29,
+    "year10": 17,
     "claims": 0,
-    "trades": 25,
-    "taxTeams": 3,
+    "trades": 30,
+    "taxTeams": 1,
     "missed": 0,
-    "players": 429,
-    "mean": 78.73,
-    "avgAge": 25.95,
-    "youth": 108,
-    "old": 30,
-    "payroll": 1.06,
-    "injuries": 10,
-    "draft": "2033년 1순위 · LAC",
-    "raw": 3012953,
-    "packed": 416646,
-    "parseMs": 148.53,
-    "seconds": 12.57
+    "players": 435,
+    "mean": 78.77,
+    "avgAge": 25.86,
+    "youth": 109,
+    "old": 24,
+    "payroll": 1.1,
+    "injuries": 14,
+    "draft": "2033년 4순위 · MIL",
+    "raw": 3041983,
+    "packed": 422792,
+    "parseMs": 264.31,
+    "seconds": 15.31
   },
   {
     "seed": "west-26",
     "i": 30,
     "year": 2055,
-    "ppg": 110.97,
-    "fg": 46.93,
-    "three": 34.89,
+    "ppg": 110.48,
+    "fg": 46.99,
+    "three": 34.5,
     "age": 42,
     "level": "retired",
-    "ovr": 77,
+    "ovr": 79,
     "gp": 0,
     "positions": [
-      97,
-      84,
-      75,
-      90,
-      80
+      94,
+      86,
+      83,
+      85,
+      77
     ],
-    "year3": 44,
-    "year5": 28,
-    "year10": 17,
+    "year3": 45,
+    "year5": 21,
+    "year10": 18,
     "claims": 1,
-    "trades": 47,
-    "taxTeams": 7,
+    "trades": 43,
+    "taxTeams": 3,
     "missed": 0,
-    "players": 426,
-    "mean": 78.88,
-    "avgAge": 26,
-    "youth": 104,
-    "old": 27,
-    "payroll": 1.07,
-    "injuries": 20,
-    "draft": "2033년 1순위 · LAC",
-    "raw": 3443637,
-    "packed": 491375,
-    "parseMs": 215.76,
-    "seconds": 18.09
+    "players": 425,
+    "mean": 78.69,
+    "avgAge": 25.87,
+    "youth": 114,
+    "old": 33,
+    "payroll": 1.03,
+    "injuries": 25,
+    "draft": "2033년 4순위 · MIL",
+    "raw": 3471831,
+    "packed": 496658,
+    "parseMs": 181.98,
+    "seconds": 22.83
   },
   {
     "seed": "west-26",
     "i": 50,
     "year": 2075,
-    "ppg": 111.02,
-    "fg": 46.99,
-    "three": 35.08,
+    "ppg": 110.16,
+    "fg": 46.56,
+    "three": 34.58,
     "age": 62,
     "level": "retired",
-    "ovr": 77,
+    "ovr": 79,
     "gp": 0,
     "positions": [
-      96,
-      97,
-      77,
+      90,
+      94,
       79,
-      78
+      78,
+      87
     ],
-    "year3": 43,
-    "year5": 27,
-    "year10": 17,
+    "year3": 38,
+    "year5": 23,
+    "year10": 18,
     "claims": 0,
-    "trades": 76,
-    "taxTeams": 4,
+    "trades": 74,
+    "taxTeams": 3,
     "missed": 0,
-    "players": 427,
-    "mean": 78.76,
-    "avgAge": 25.63,
-    "youth": 117,
-    "old": 22,
-    "payroll": 1.06,
-    "injuries": 20,
-    "draft": "2033년 1순위 · LAC",
-    "raw": 3889224,
-    "packed": 591635,
-    "parseMs": 205.5,
-    "seconds": 26.6
+    "players": 428,
+    "mean": 78.95,
+    "avgAge": 26.08,
+    "youth": 109,
+    "old": 32,
+    "payroll": 1.07,
+    "injuries": 25,
+    "draft": "2033년 4순위 · MIL",
+    "raw": 3921909,
+    "packed": 596515,
+    "parseMs": 206.92,
+    "seconds": 33.25
   },
   {
     "seed": "west-26",
     "summary": {
       "teamPoints": [
-        109.4,
-        110.72,
-        111.8
+        109.96,
+        110.64,
+        111.7
       ],
       "fg": [
         46.29,
-        46.96,
-        47.33
+        46.92,
+        47.62
       ],
       "three": [
-        34.42,
-        35.06,
+        34.49,
+        35.1,
         35.9
       ],
       "payroll": [
@@ -821,63 +821,63 @@
       ],
       "taxTeams": [
         1,
-        3.74,
+        3.88,
         13
       ],
       "rosterSize": [
         424,
-        428.8,
+        429.6,
         439
       ],
       "positionRange": [
         [
-          86,
-          100.24,
+          83,
+          96.48,
           111
         ],
         [
-          80,
-          89,
+          77,
+          88.68,
           102
         ],
         [
-          63,
-          79.84,
-          91
+          76,
+          85.66,
+          100
         ],
         [
           71,
-          83.88,
-          92
+          82.12,
+          101
         ],
         [
-          65,
-          75.84,
-          86
+          64,
+          76.66,
+          88
         ]
       ],
       "age": [
-        25.62,
-        25.84,
-        26.14
+        25.57,
+        25.89,
+        26.3
       ],
-      "missed": 119,
-      "settled": 76,
+      "missed": 195,
+      "settled": 74,
       "cohorts": [
         [
-          39,
-          44.13,
+          37,
+          43.32,
           50
         ],
         [
-          18,
-          28.93,
-          37
+          21,
+          27.98,
+          36
         ],
         [
           10,
-          17,
-          27
+          17.6,
+          26
         ]
       ]
     },
@@ -899,72 +899,72 @@
       ],
       [
         "HS",
-        65,
+        64,
         28
       ],
       [
         "HS",
-        72,
+        70,
         28
       ],
       [
         "HS",
-        78,
+        75,
         28
       ],
       [
         "NCAA",
-        80,
+        77,
         14
       ],
       [
         "NBA",
+        79,
+        31
+      ],
+      [
+        "NBA",
+        81,
+        66
+      ],
+      [
+        "NBA",
         82,
-        38
+        82
+      ],
+      [
+        "NBA",
+        83,
+        82
+      ],
+      [
+        "NBA",
+        83,
+        82
       ],
       [
         "NBA",
         84,
-        64
+        82
       ],
       [
         "NBA",
         84,
-        82
+        63
       ],
       [
         "NBA",
         85,
-        82
+        81
       ],
       [
         "NBA",
         85,
-        82
+        78
       ],
       [
         "NBA",
-        86,
-        82
-      ],
-      [
-        "NBA",
-        86,
-        62
-      ],
-      [
-        "NBA",
-        86,
-        80
-      ],
-      [
-        "NBA",
-        86,
-        79
-      ],
-      [
-        "NBA",
-        86,
+        85,
         82
       ],
       [
@@ -985,155 +985,155 @@
       [
         "NBA",
         83,
-        64
+        62
+      ],
+      [
+        "NBA",
+        83,
+        62
       ],
       [
         "NBA",
         82,
-        76
+        67
       ],
       [
         "NBA",
         80,
-        82
+        35
       ],
       [
         "NBA",
         79,
-        66
-      ],
-      [
-        "NBA",
-        77,
-        75
+        79
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ],
       [
         "retired",
-        77,
+        79,
         0
       ]
     ],
-    "max": 79.57,
+    "max": 79.51,
     "min": 78.17,
     "honors": 50
   },
@@ -1147,7 +1147,7 @@
     "age": 22,
     "level": "G",
     "ovr": 66,
-    "gp": 14,
+    "gp": 4,
     "positions": [
       86,
       102,
@@ -1170,10 +1170,10 @@
     "payroll": 1.11,
     "injuries": 0,
     "draft": "2027년 미지명",
-    "raw": 1824151,
-    "packed": 228846,
-    "parseMs": 103.57,
-    "seconds": 0.66
+    "raw": 1794694,
+    "packed": 224986,
+    "parseMs": 120.87,
+    "seconds": 0.68
   },
   {
     "seed": "harbor-26",
@@ -1184,14 +1184,14 @@
     "three": 35.71,
     "age": 26,
     "level": "KBL",
-    "ovr": 76,
+    "ovr": 78,
     "gp": 53,
     "positions": [
-      87,
+      88,
       90,
-      85,
+      86,
       82,
-      86
+      84
     ],
     "year3": 46,
     "year5": null,
@@ -1201,192 +1201,192 @@
     "taxTeams": 2,
     "missed": 1,
     "players": 430,
-    "mean": 79.16,
-    "avgAge": 25.92,
-    "youth": 85,
-    "old": 28,
+    "mean": 79.17,
+    "avgAge": 25.97,
+    "youth": 84,
+    "old": 29,
     "payroll": 1.1,
     "injuries": 2,
     "draft": "2027년 미지명",
-    "raw": 2096794,
-    "packed": 275133,
-    "parseMs": 101.96,
-    "seconds": 2.8
+    "raw": 2096429,
+    "packed": 275316,
+    "parseMs": 107.77,
+    "seconds": 3.22
   },
   {
     "seed": "harbor-26",
     "i": 10,
     "year": 2035,
-    "ppg": 112.45,
-    "fg": 46.79,
-    "three": 35.46,
+    "ppg": 111.39,
+    "fg": 46.44,
+    "three": 34.69,
     "age": 31,
     "level": "NBA",
-    "ovr": 80,
-    "gp": 79,
+    "ovr": 82,
+    "gp": 75,
     "positions": [
-      83,
-      95,
-      96,
-      84,
-      69
+      88,
+      87,
+      88,
+      86,
+      79
     ],
-    "year3": 47,
-    "year5": 33,
+    "year3": 39,
+    "year5": 25,
     "year10": null,
     "claims": 0,
     "trades": 17,
-    "taxTeams": 1,
-    "missed": 0,
-    "players": 427,
-    "mean": 79.29,
-    "avgAge": 25.62,
-    "youth": 114,
-    "old": 21,
-    "payroll": 1.09,
-    "injuries": 2,
+    "taxTeams": 4,
+    "missed": 4,
+    "players": 428,
+    "mean": 79.35,
+    "avgAge": 25.67,
+    "youth": 105,
+    "old": 19,
+    "payroll": 1.1,
+    "injuries": 3,
     "draft": "2027년 미지명",
-    "raw": 2443366,
-    "packed": 324891,
-    "parseMs": 124.5,
-    "seconds": 5.83
+    "raw": 2440389,
+    "packed": 324604,
+    "parseMs": 133.76,
+    "seconds": 6.23
   },
   {
     "seed": "harbor-26",
     "i": 20,
     "year": 2045,
-    "ppg": 112.77,
-    "fg": 46.94,
-    "three": 35.1,
+    "ppg": 112.6,
+    "fg": 46.84,
+    "three": 35.09,
     "age": 41,
     "level": "retired",
-    "ovr": 74,
+    "ovr": 78,
     "gp": 0,
     "positions": [
-      99,
-      83,
-      85,
-      84,
-      79
+      82,
+      79,
+      95,
+      79,
+      91
     ],
-    "year3": 45,
-    "year5": 26,
-    "year10": 14,
+    "year3": 37,
+    "year5": 34,
+    "year10": 16,
     "claims": 0,
-    "trades": 40,
-    "taxTeams": 1,
+    "trades": 34,
+    "taxTeams": 3,
     "missed": 0,
-    "players": 430,
-    "mean": 79.04,
-    "avgAge": 25.83,
-    "youth": 109,
-    "old": 25,
-    "payroll": 1.07,
-    "injuries": 8,
+    "players": 426,
+    "mean": 78.74,
+    "avgAge": 25.8,
+    "youth": 117,
+    "old": 24,
+    "payroll": 1.05,
+    "injuries": 9,
     "draft": "2027년 미지명",
-    "raw": 2928787,
-    "packed": 400390,
-    "parseMs": 165.22,
-    "seconds": 11.28
+    "raw": 2896125,
+    "packed": 396586,
+    "parseMs": 184.11,
+    "seconds": 13.41
   },
   {
     "seed": "harbor-26",
     "i": 30,
     "year": 2055,
-    "ppg": 112.43,
-    "fg": 46.8,
-    "three": 34.48,
+    "ppg": 112.88,
+    "fg": 46.92,
+    "three": 34.93,
     "age": 51,
     "level": "retired",
-    "ovr": 74,
+    "ovr": 78,
     "gp": 0,
     "positions": [
-      99,
-      80,
-      85,
-      88,
-      77
+      98,
+      84,
+      83,
+      81,
+      84
     ],
-    "year3": 43,
-    "year5": 31,
-    "year10": 15,
+    "year3": 46,
+    "year5": 29,
+    "year10": 16,
     "claims": 0,
-    "trades": 62,
-    "taxTeams": 3,
+    "trades": 52,
+    "taxTeams": 5,
     "missed": 0,
-    "players": 429,
-    "mean": 78.75,
-    "avgAge": 25.89,
-    "youth": 116,
-    "old": 25,
-    "payroll": 1.05,
-    "injuries": 8,
+    "players": 430,
+    "mean": 79.1,
+    "avgAge": 25.71,
+    "youth": 115,
+    "old": 23,
+    "payroll": 1.09,
+    "injuries": 9,
     "draft": "2027년 미지명",
-    "raw": 3158024,
-    "packed": 451025,
-    "parseMs": 144.44,
-    "seconds": 15.37
+    "raw": 3134371,
+    "packed": 448854,
+    "parseMs": 223.48,
+    "seconds": 19.19
   },
   {
     "seed": "harbor-26",
     "i": 50,
     "year": 2075,
-    "ppg": 112.75,
-    "fg": 46.83,
-    "three": 35.28,
+    "ppg": 112.82,
+    "fg": 46.78,
+    "three": 35.02,
     "age": 71,
     "level": "retired",
-    "ovr": 74,
+    "ovr": 78,
     "gp": 0,
     "positions": [
-      87,
-      97,
-      81,
-      82,
-      86
+      96,
+      90,
+      84,
+      74,
+      87
     ],
-    "year3": 45,
-    "year5": 33,
-    "year10": 20,
-    "claims": 1,
-    "trades": 94,
-    "taxTeams": 3,
+    "year3": 46,
+    "year5": 26,
+    "year10": 15,
+    "claims": 0,
+    "trades": 93,
+    "taxTeams": 9,
     "missed": 0,
-    "players": 433,
-    "mean": 79.04,
-    "avgAge": 25.79,
-    "youth": 105,
-    "old": 27,
+    "players": 431,
+    "mean": 78.71,
+    "avgAge": 25.92,
+    "youth": 112,
+    "old": 34,
     "payroll": 1.1,
-    "injuries": 8,
+    "injuries": 9,
     "draft": "2027년 미지명",
-    "raw": 3590159,
-    "packed": 547844,
-    "parseMs": 284.19,
-    "seconds": 24.02
+    "raw": 3572448,
+    "packed": 545548,
+    "parseMs": 207.23,
+    "seconds": 28.2
   },
   {
     "seed": "harbor-26",
     "summary": {
       "teamPoints": [
-        111.87,
-        112.8,
+        111.18,
+        112.56,
         113.65
       ],
       "fg": [
         46.12,
-        46.86,
-        47.28
+        46.77,
+        47.19
       ],
       "three": [
-        34.37,
-        35.11,
+        34.38,
+        35.02,
         35.78
       ],
       "payroll": [
-        1.01,
-        1.07,
-        1.12
+        1,
+        1.08,
+        1.14
       ],
       "taxTeams": [
         0,
@@ -1394,59 +1394,59 @@
         14
       ],
       "rosterSize": [
-        421,
+        422,
         429.04,
         435
       ],
       "positionRange": [
         [
-          79,
-          91.74,
-          112
+          77,
+          90.06,
+          103
         ],
         [
-          76,
-          87.68,
+          73,
+          81.72,
           102
         ],
         [
-          71,
-          84.92,
-          99
+          76,
+          86.66,
+          102
         ],
         [
-          75,
-          83.58,
+          74,
+          83.96,
           93
         ],
         [
-          69,
-          81.12,
-          94
+          74,
+          86.64,
+          95
         ]
       ],
       "age": [
-        25.62,
-        25.88,
-        26.1
+        25.61,
+        25.89,
+        26.16
       ],
-      "missed": 83,
-      "settled": 94,
+      "missed": 99,
+      "settled": 93,
       "cohorts": [
         [
-          38,
-          43.19,
-          48
+          36,
+          42.7,
+          49
         ],
         [
-          17,
-          27.93,
-          37
+          22,
+          27.62,
+          36
         ],
         [
           11,
-          17.45,
-          24
+          17.4,
+          26
         ]
       ]
     },
@@ -1454,7 +1454,7 @@
       [
         "G",
         66,
-        14
+        4
       ],
       [
         "KBL",
@@ -1473,236 +1473,236 @@
       ],
       [
         "KBL",
-        76,
+        78,
         53
       ],
       [
         "KBL",
-        77,
+        79,
         54
       ],
       [
         "NBA",
-        78,
-        40
+        80,
+        48
+      ],
+      [
+        "NBA",
+        81,
+        37
+      ],
+      [
+        "NBA",
+        82,
+        82
+      ],
+      [
+        "NBA",
+        82,
+        75
+      ],
+      [
+        "NBA",
+        82,
+        81
+      ],
+      [
+        "NBA",
+        82,
+        71
+      ],
+      [
+        "NBA",
+        82,
+        58
+      ],
+      [
+        "NBA",
+        81,
+        37
+      ],
+      [
+        "NBA",
+        80,
+        80
       ],
       [
         "NBA",
         79,
-        20
-      ],
-      [
-        "NBA",
-        80,
-        74
-      ],
-      [
-        "NBA",
-        80,
-        79
-      ],
-      [
-        "NBA",
-        80,
-        65
-      ],
-      [
-        "NBA",
-        80,
-        72
-      ],
-      [
-        "NBA",
-        79,
-        61
+        82
       ],
       [
         "NBA",
         78,
-        40
-      ],
-      [
-        "NBA",
-        77,
-        68
-      ],
-      [
-        "NBA",
-        76,
-        56
-      ],
-      [
-        "NBA",
-        74,
-        79
+        18
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ],
       [
         "retired",
-        74,
+        78,
         0
       ]
     ],
-    "max": 79.44,
+    "max": 79.5,
     "min": 78.24,
     "honors": 50
   }

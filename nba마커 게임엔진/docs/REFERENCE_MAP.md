@@ -8,7 +8,7 @@
 |---|---|---|
 | 리그와 달력 | [world](../app/tests/world.test.ts) · [season](../app/tests/season.test.ts) | 독립 일정, 플레이인, 결승. 확장과 구단 연고 이전은 보류 |
 | 코트와 기록 | [match](../app/tests/match.test.ts) · [basketball](../app/tests/basketball.test.ts) · [reads](../app/tests/reads.test.ts) · [practice](../app/tests/practice.test.ts) | 실시간 선택, 공격권과 스코어 검산. 배경 경기는 축약 |
-| 성장과 건강 | [growth](../app/tests/growth.test.ts) · [development](../app/tests/development.test.ts) · [style](../app/tests/style.test.ts) · [pace](../app/tests/pace.test.ts) | 월별 측정, 기술 전이, 압박 검증, 재활. 의학적 진단 모델은 보류 |
+| 성장과 건강 | [talent](../app/tests/talent.test.ts) · [growth](../app/tests/growth.test.ts) · [growthCurve](../app/tests/growthCurve.test.ts) · [development](../app/tests/development.test.ts) · [style](../app/tests/style.test.ts) · [pace](../app/tests/pace.test.ts) | 잠재력 분포, 연령별 성장률, 스킬별 소프트 캡, 월별 측정과 재활. 의학적 진단 모델은 보류 |
 | 선수 진로 | [career](../app/tests/career.test.ts) · [pathways](../app/tests/pathways.test.ts) · [summer](../app/tests/summer.test.ts) | 학교·해외·NBA 경로, 임시 파견. 실제 대학별 장학 정원은 보류 |
 | 신인과 세대교체 | [market](../app/tests/market.test.ts) · [leagueArchive](../app/tests/leagueArchive.test.ts) · [awards](../app/tests/awards.test.ts) | 스카우팅과 드래프트, 기수 추적. 공식 유망주 평가 검증은 보류 |
 | 구단 의사결정 | [market](../app/tests/market.test.ts) · [transactions](../app/tests/transactions.test.ts) · [office](../app/tests/office.test.ts) | 계약·거래·캡·지명권의 게임 규칙. 전체 단체협약과 실제 권리 이관은 보류 |

@@ -35,8 +35,8 @@ const areas = {
   ],
   grow: [
     '성장과 건강',
-    'growth development style pace',
-    '월별 측정, 기술 전이, 압박 검증, 재활. 의학적 진단 모델은 보류',
+    'talent growth growthCurve development style pace',
+    '잠재력 분포, 연령별 성장률, 스킬별 소프트 캡, 월별 측정과 재활. 의학적 진단 모델은 보류',
   ],
   career: [
     '선수 진로',
