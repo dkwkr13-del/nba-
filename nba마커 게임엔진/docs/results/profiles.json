@@ -1,0 +1,277 @@
+[
+  {
+    "seed": "career-matrix-0",
+    "age": 12,
+    "start": "youth",
+    "year": 2026,
+    "retired": false,
+    "commands": 32
+  },
+  {
+    "seed": "career-matrix-1",
+    "age": 13,
+    "start": "free",
+    "year": 2027,
+    "retired": false,
+    "commands": 32
+  },
+  {
+    "seed": "career-matrix-2",
+    "age": 14,
+    "start": "high",
+    "year": 2000,
+    "retired": false,
+    "commands": 32
+  },
+  {
+    "seed": "career-matrix-3",
+    "age": 17,
+    "start": "high",
+    "year": 2027,
+    "retired": false,
+    "commands": 52
+  },
+  {
+    "seed": "career-matrix-4",
+    "age": 18,
+    "start": "free",
+    "year": 2026,
+    "retired": false,
+    "commands": 48
+  },
+  {
+    "seed": "career-matrix-5",
+    "age": 19,
+    "start": "college",
+    "year": 2026,
+    "retired": false,
+    "commands": 42
+  },
+  {
+    "seed": "career-matrix-6",
+    "age": 20,
+    "start": "college",
+    "year": 2025,
+    "retired": false,
+    "commands": 50
+  },
+  {
+    "seed": "career-matrix-7",
+    "age": 21,
+    "start": "free",
+    "year": 2050,
+    "retired": false,
+    "commands": 54
+  },
+  {
+    "seed": "career-matrix-8",
+    "age": 28,
+    "start": "pro",
+    "year": 2050,
+    "retired": false,
+    "commands": 52
+  },
+  {
+    "seed": "career-matrix-9",
+    "age": 35,
+    "start": "pro",
+    "year": 2025,
+    "retired": true,
+    "commands": 46
+  },
+  {
+    "seed": "career-matrix-10",
+    "age": 12,
+    "start": "free",
+    "year": 2025,
+    "retired": false,
+    "commands": 30
+  },
+  {
+    "seed": "career-matrix-11",
+    "age": 13,
+    "start": "youth",
+    "year": 2050,
+    "retired": false,
+    "commands": 34
+  },
+  {
+    "seed": "career-matrix-12",
+    "age": 14,
+    "start": "high",
+    "year": 2025,
+    "retired": false,
+    "commands": 34
+  },
+  {
+    "seed": "career-matrix-13",
+    "age": 17,
+    "start": "free",
+    "year": 2000,
+    "retired": false,
+    "commands": 34
+  },
+  {
+    "seed": "career-matrix-14",
+    "age": 18,
+    "start": "college",
+    "year": 2000,
+    "retired": false,
+    "commands": 46
+  },
+  {
+    "seed": "career-matrix-15",
+    "age": 19,
+    "start": "college",
+    "year": 2025,
+    "retired": false,
+    "commands": 42
+  },
+  {
+    "seed": "career-matrix-16",
+    "age": 20,
+    "start": "free",
+    "year": 2026,
+    "retired": false,
+    "commands": 44
+  },
+  {
+    "seed": "career-matrix-17",
+    "age": 21,
+    "start": "college",
+    "year": 2050,
+    "retired": false,
+    "commands": 56
+  },
+  {
+    "seed": "career-matrix-18",
+    "age": 28,
+    "start": "pro",
+    "year": 2050,
+    "retired": false,
+    "commands": 54
+  },
+  {
+    "seed": "career-matrix-19",
+    "age": 35,
+    "start": "free",
+    "year": 2027,
+    "retired": true,
+    "commands": 22
+  },
+  {
+    "seed": "career-matrix-20",
+    "age": 12,
+    "start": "youth",
+    "year": 2050,
+    "retired": false,
+    "commands": 32
+  },
+  {
+    "seed": "career-matrix-21",
+    "age": 13,
+    "start": "youth",
+    "year": 2025,
+    "retired": false,
+    "commands": 28
+  },
+  {
+    "seed": "career-matrix-22",
+    "age": 14,
+    "start": "free",
+    "year": 2025,
+    "retired": false,
+    "commands": 36
+  },
+  {
+    "seed": "career-matrix-23",
+    "age": 17,
+    "start": "high",
+    "year": 2000,
+    "retired": false,
+    "commands": 46
+  },
+  {
+    "seed": "career-matrix-24",
+    "age": 18,
+    "start": "college",
+    "year": 2025,
+    "retired": false,
+    "commands": 50
+  },
+  {
+    "seed": "career-matrix-25",
+    "age": 19,
+    "start": "free",
+    "year": 2027,
+    "retired": false,
+    "commands": 52
+  },
+  {
+    "seed": "career-matrix-26",
+    "age": 20,
+    "start": "college",
+    "year": 2000,
+    "retired": false,
+    "commands": 52
+  },
+  {
+    "seed": "career-matrix-27",
+    "age": 21,
+    "start": "college",
+    "year": 2025,
+    "retired": false,
+    "commands": 50
+  },
+  {
+    "seed": "career-matrix-28",
+    "age": 28,
+    "start": "free",
+    "year": 2025,
+    "retired": false,
+    "commands": 62
+  },
+  {
+    "seed": "career-matrix-29",
+    "age": 35,
+    "start": "pro",
+    "year": 2000,
+    "retired": true,
+    "commands": 14
+  },
+  {
+    "count": 30,
+    "seasons": 4,
+    "worldSeasons": 120,
+    "decisions": {
+      "challenge": 113,
+      "mentor": 67,
+      "interview": 97,
+      "health": 25,
+      "school": 6,
+      "summer": 30,
+      "college": 21,
+      "draft": 44,
+      "national": 54,
+      "workout": 22,
+      "contract": 58,
+      "assignment": 10,
+      "withdraw": 4,
+      "showcase": 14,
+      "retire": 4
+    },
+    "entered": [
+      "U14",
+      "HS",
+      "AAU",
+      "NCAA",
+      "INT",
+      "KBL",
+      "NBA",
+      "SL",
+      "EU",
+      "G",
+      "B"
+    ]
+  }
+]

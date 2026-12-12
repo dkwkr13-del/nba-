@@ -1,0 +1,42 @@
+{
+  "name": "mycareer-courtside",
+  "version": "5.8.0-beta.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "standalone": "vite build --mode standalone",
+    "test": "vitest run tests",
+    "test:e2e": "playwright test",
+    "preview": "vite preview",
+    "balance": "node --import tsx scripts/balance.ts",
+    "release:html": "npm run standalone && node scripts/export-html.mjs",
+    "check:rules": "node scripts/reference-map.mjs --check",
+    "test:matrix": "node --import tsx scripts/career-matrix.ts",
+    "test:paths": "node --import tsx scripts/path-sweep.ts",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\" \"server/**/*.ts\" \"scripts/*.{ts,mjs}\" \"tests/*.ts\" \"e2e/*.ts\" \"*.ts\" index.html"
+  },
+  "dependencies": {
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0",
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "idb": "^8.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@playwright/test": "^1.58.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2",
+    "fake-indexeddb": "^6.2.0",
+    "tsx": "^4.20.6",
+    "prettier": "^3.6.0"
+  }
+}

@@ -1,0 +1,1042 @@
+[
+  {
+    "sample": 0,
+    "player": "PG",
+    "ovr": 71,
+    "potential": 86,
+    "estimate": 75.45,
+    "pick": "2031년 29순위 · UTA",
+    "mvp": {
+      "id": "okc-shai-gilgeous-alexander",
+      "name": "Shai Gilgeous-Alexander",
+      "team": "OKC",
+      "average": 27.47
+    },
+    "perYear": [
+      [
+        "HS",
+        47,
+        28,
+        7.21
+      ],
+      [
+        "HS",
+        54,
+        28,
+        14.61
+      ],
+      [
+        "HS",
+        60,
+        28,
+        19.29
+      ],
+      [
+        "HS",
+        66,
+        28,
+        26.07
+      ],
+      [
+        "NCAA",
+        71,
+        30,
+        16.87
+      ]
+    ]
+  },
+  {
+    "sample": 1,
+    "player": "SG",
+    "ovr": 69,
+    "potential": 71,
+    "estimate": 70.82,
+    "pick": "2033년 54순위 · POR",
+    "mvp": {
+      "id": "sas-victor-wembanyama",
+      "name": "Victor Wembanyama",
+      "team": "SAS",
+      "average": 26.94
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        28,
+        6.29
+      ],
+      [
+        "HS",
+        56,
+        28,
+        16
+      ],
+      [
+        "HS",
+        61,
+        28,
+        18.5
+      ],
+      [
+        "HS",
+        65,
+        28,
+        22.46
+      ],
+      [
+        "NCAA",
+        67,
+        30,
+        14.83
+      ],
+      [
+        "NCAA",
+        68,
+        30,
+        13.47
+      ],
+      [
+        "NCAA",
+        69,
+        29,
+        16
+      ]
+    ]
+  },
+  {
+    "sample": 2,
+    "player": "SF",
+    "ovr": 66,
+    "potential": 71,
+    "estimate": 67.02,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "lal-luka-doncic",
+      "name": "Luka Doncic",
+      "team": "LAL",
+      "average": 27.83
+    },
+    "perYear": [
+      [
+        "HS",
+        46,
+        25,
+        2.6
+      ],
+      [
+        "HS",
+        52,
+        27,
+        10.63
+      ],
+      [
+        "HS",
+        58,
+        28,
+        17.11
+      ],
+      [
+        "HS",
+        63,
+        28,
+        23.96
+      ],
+      [
+        "NCAA",
+        66,
+        28,
+        10.11
+      ]
+    ]
+  },
+  {
+    "sample": 3,
+    "player": "PF",
+    "ovr": 71,
+    "potential": 73,
+    "estimate": 73.83,
+    "pick": "2033년 38순위 · LAC",
+    "mvp": {
+      "id": "min-anthony-edwards",
+      "name": "Anthony Edwards",
+      "team": "DET",
+      "average": 26.29
+    },
+    "perYear": [
+      [
+        "HS",
+        51,
+        28,
+        7.21
+      ],
+      [
+        "HS",
+        57,
+        28,
+        15.75
+      ],
+      [
+        "HS",
+        63,
+        27,
+        22.3
+      ],
+      [
+        "HS",
+        67,
+        27,
+        26.63
+      ],
+      [
+        "NCAA",
+        69,
+        30,
+        13.97
+      ],
+      [
+        "NCAA",
+        70,
+        30,
+        17.53
+      ],
+      [
+        "NCAA",
+        71,
+        30,
+        19.8
+      ]
+    ]
+  },
+  {
+    "sample": 4,
+    "player": "C",
+    "ovr": 66,
+    "potential": 70,
+    "estimate": 67.75,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "chi-josh-giddey",
+      "name": "Josh Giddey",
+      "team": "CHI",
+      "average": 27.67
+    },
+    "perYear": [
+      [
+        "HS",
+        50,
+        28,
+        4.04
+      ],
+      [
+        "HS",
+        56,
+        27,
+        11.26
+      ],
+      [
+        "HS",
+        61,
+        28,
+        18.89
+      ],
+      [
+        "HS",
+        65,
+        28,
+        24.36
+      ],
+      [
+        "NCAA",
+        66,
+        30,
+        8.2
+      ]
+    ]
+  },
+  {
+    "sample": 5,
+    "player": "PG",
+    "ovr": 81,
+    "potential": 88,
+    "estimate": 84.45,
+    "pick": "2033년 2순위 · PHX",
+    "mvp": {
+      "id": "det-cade-cunningham",
+      "name": "Cade Cunningham",
+      "team": "DET",
+      "average": 27.13
+    },
+    "perYear": [
+      [
+        "HS",
+        50,
+        28,
+        7.25
+      ],
+      [
+        "HS",
+        56,
+        28,
+        13.75
+      ],
+      [
+        "HS",
+        63,
+        28,
+        21.29
+      ],
+      [
+        "HS",
+        68,
+        28,
+        28.14
+      ],
+      [
+        "NCAA",
+        73,
+        30,
+        20.1
+      ],
+      [
+        "NCAA",
+        78,
+        30,
+        24.63
+      ],
+      [
+        "NCAA",
+        81,
+        30,
+        27.53
+      ]
+    ]
+  },
+  {
+    "sample": 6,
+    "player": "SG",
+    "ovr": 66,
+    "potential": 69,
+    "estimate": 67.37,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "nop-zion-williamson",
+      "name": "Zion Williamson",
+      "team": "BOS",
+      "average": 26.8
+    },
+    "perYear": [
+      [
+        "HS",
+        51,
+        28,
+        4.11
+      ],
+      [
+        "HS",
+        57,
+        28,
+        15
+      ],
+      [
+        "HS",
+        61,
+        28,
+        22.18
+      ],
+      [
+        "HS",
+        64,
+        23,
+        24.96
+      ],
+      [
+        "NCAA",
+        66,
+        29,
+        11.55
+      ]
+    ]
+  },
+  {
+    "sample": 7,
+    "player": "SF",
+    "ovr": 76,
+    "potential": 80,
+    "estimate": 79.09,
+    "pick": "2033년 5순위 · PHX",
+    "mvp": {
+      "id": "cle-evan-mobley",
+      "name": "Evan Mobley",
+      "team": "CLE",
+      "average": 28.13
+    },
+    "perYear": [
+      [
+        "HS",
+        48,
+        28,
+        4.14
+      ],
+      [
+        "HS",
+        54,
+        28,
+        13.11
+      ],
+      [
+        "HS",
+        61,
+        28,
+        17.5
+      ],
+      [
+        "HS",
+        67,
+        28,
+        20.07
+      ],
+      [
+        "NCAA",
+        71,
+        30,
+        16.77
+      ],
+      [
+        "NCAA",
+        74,
+        30,
+        20.97
+      ],
+      [
+        "NCAA",
+        76,
+        30,
+        27.6
+      ]
+    ]
+  },
+  {
+    "sample": 8,
+    "player": "PF",
+    "ovr": 66,
+    "potential": 70,
+    "estimate": 68.07,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "hou-amen-thompson",
+      "name": "Amen Thompson",
+      "team": "HOU",
+      "average": 26.8
+    },
+    "perYear": [
+      [
+        "HS",
+        50,
+        28,
+        3.79
+      ],
+      [
+        "HS",
+        55,
+        22,
+        14.09
+      ],
+      [
+        "HS",
+        61,
+        28,
+        21.79
+      ],
+      [
+        "HS",
+        64,
+        28,
+        24.82
+      ],
+      [
+        "NCAA",
+        66,
+        30,
+        9.2
+      ]
+    ]
+  },
+  {
+    "sample": 9,
+    "player": "C",
+    "ovr": 80,
+    "potential": 86,
+    "estimate": 83.33,
+    "pick": "2033년 1순위 · IND",
+    "mvp": {
+      "id": "dal-cooper-flagg",
+      "name": "Cooper Flagg",
+      "team": "UTA",
+      "average": 26.88
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        28,
+        9.57
+      ],
+      [
+        "HS",
+        55,
+        28,
+        14.32
+      ],
+      [
+        "HS",
+        61,
+        28,
+        17.25
+      ],
+      [
+        "HS",
+        67,
+        28,
+        23.07
+      ],
+      [
+        "NCAA",
+        72,
+        29,
+        13.41
+      ],
+      [
+        "NCAA",
+        77,
+        30,
+        19.2
+      ],
+      [
+        "NCAA",
+        80,
+        30,
+        21.3
+      ]
+    ]
+  },
+  {
+    "sample": 10,
+    "player": "PG",
+    "ovr": 66,
+    "potential": 70,
+    "estimate": 68.61,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "okc-shai-gilgeous-alexander",
+      "name": "Shai Gilgeous-Alexander",
+      "team": "OKC",
+      "average": 28.43
+    },
+    "perYear": [
+      [
+        "HS",
+        50,
+        28,
+        14.82
+      ],
+      [
+        "HS",
+        54,
+        11,
+        23.91
+      ],
+      [
+        "HS",
+        60,
+        28,
+        24.64
+      ],
+      [
+        "HS",
+        64,
+        28,
+        26.86
+      ],
+      [
+        "NCAA",
+        66,
+        30,
+        14.3
+      ]
+    ]
+  },
+  {
+    "sample": 11,
+    "player": "SG",
+    "ovr": 69,
+    "potential": 71,
+    "estimate": 71.85,
+    "pick": "2033년 미지명",
+    "mvp": {
+      "id": "bos-jayson-tatum",
+      "name": "Jayson Tatum",
+      "team": "BOS",
+      "average": 28.05
+    },
+    "perYear": [
+      [
+        "HS",
+        48,
+        28,
+        6.25
+      ],
+      [
+        "HS",
+        54,
+        28,
+        16.61
+      ],
+      [
+        "HS",
+        60,
+        28,
+        19.25
+      ],
+      [
+        "HS",
+        64,
+        28,
+        24.71
+      ],
+      [
+        "NCAA",
+        66,
+        30,
+        13.33
+      ],
+      [
+        "NCAA",
+        68,
+        30,
+        17.23
+      ],
+      [
+        "NCAA",
+        69,
+        30,
+        20.13
+      ]
+    ]
+  },
+  {
+    "sample": 12,
+    "player": "SF",
+    "ovr": 67,
+    "potential": 71,
+    "estimate": 68.55,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "cle-evan-mobley",
+      "name": "Evan Mobley",
+      "team": "PHX",
+      "average": 28.96
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        28,
+        8.82
+      ],
+      [
+        "HS",
+        56,
+        28,
+        15.89
+      ],
+      [
+        "HS",
+        61,
+        27,
+        18.89
+      ],
+      [
+        "HS",
+        65,
+        28,
+        23.32
+      ],
+      [
+        "NCAA",
+        67,
+        21,
+        7.86
+      ]
+    ]
+  },
+  {
+    "sample": 13,
+    "player": "PF",
+    "ovr": 73,
+    "potential": 75,
+    "estimate": 75.71,
+    "pick": "2033년 27순위 · UTA",
+    "mvp": {
+      "id": "dal-cooper-flagg",
+      "name": "Cooper Flagg",
+      "team": "MIA",
+      "average": 29.3
+    },
+    "perYear": [
+      [
+        "HS",
+        50,
+        28,
+        14.29
+      ],
+      [
+        "HS",
+        56,
+        28,
+        17.64
+      ],
+      [
+        "HS",
+        62,
+        25,
+        23.16
+      ],
+      [
+        "HS",
+        67,
+        28,
+        26.39
+      ],
+      [
+        "NCAA",
+        70,
+        30,
+        12
+      ],
+      [
+        "NCAA",
+        72,
+        30,
+        15.8
+      ],
+      [
+        "NCAA",
+        73,
+        30,
+        19.5
+      ]
+    ]
+  },
+  {
+    "sample": 14,
+    "player": "C",
+    "ovr": 71,
+    "potential": 76,
+    "estimate": 73.45,
+    "pick": "2031년 47순위 · BKN",
+    "mvp": {
+      "id": "det-cade-cunningham",
+      "name": "Cade Cunningham",
+      "team": "DET",
+      "average": 27.04
+    },
+    "perYear": [
+      [
+        "HS",
+        51,
+        28,
+        1.96
+      ],
+      [
+        "HS",
+        57,
+        28,
+        11.11
+      ],
+      [
+        "HS",
+        64,
+        28,
+        18
+      ],
+      [
+        "HS",
+        68,
+        28,
+        23.96
+      ],
+      [
+        "NCAA",
+        71,
+        29,
+        10.9
+      ]
+    ]
+  },
+  {
+    "sample": 15,
+    "player": "PG",
+    "ovr": 74,
+    "potential": 78,
+    "estimate": 74.92,
+    "pick": "2033년 47순위 · CLE",
+    "mvp": {
+      "id": "bos-jayson-tatum",
+      "name": "Jayson Tatum",
+      "team": "BOS",
+      "average": 27.94
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        28,
+        2.64
+      ],
+      [
+        "HS",
+        54,
+        28,
+        6.96
+      ],
+      [
+        "HS",
+        61,
+        28,
+        14.64
+      ],
+      [
+        "HS",
+        67,
+        28,
+        23.75
+      ],
+      [
+        "NCAA",
+        71,
+        30,
+        15.07
+      ],
+      [
+        "NCAA",
+        73,
+        30,
+        20.2
+      ],
+      [
+        "NCAA",
+        74,
+        4,
+        16.25
+      ]
+    ]
+  },
+  {
+    "sample": 16,
+    "player": "SG",
+    "ovr": 69,
+    "potential": 75,
+    "estimate": 71.65,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "orl-paolo-banchero",
+      "name": "Paolo Banchero",
+      "team": "ORL",
+      "average": 28.37
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        28,
+        13.11
+      ],
+      [
+        "HS",
+        55,
+        28,
+        19.54
+      ],
+      [
+        "HS",
+        62,
+        28,
+        20.04
+      ],
+      [
+        "HS",
+        67,
+        28,
+        25.11
+      ],
+      [
+        "NCAA",
+        69,
+        27,
+        11.33
+      ]
+    ]
+  },
+  {
+    "sample": 17,
+    "player": "SF",
+    "ovr": 80,
+    "potential": 88,
+    "estimate": 83.57,
+    "pick": "2033년 1순위 · NYK",
+    "mvp": {
+      "id": "cle-evan-mobley",
+      "name": "Evan Mobley",
+      "team": "CLE",
+      "average": 27.67
+    },
+    "perYear": [
+      [
+        "HS",
+        47,
+        28,
+        8.79
+      ],
+      [
+        "HS",
+        53,
+        28,
+        16.14
+      ],
+      [
+        "HS",
+        60,
+        28,
+        21.36
+      ],
+      [
+        "HS",
+        65,
+        28,
+        26.86
+      ],
+      [
+        "NCAA",
+        70,
+        30,
+        10.23
+      ],
+      [
+        "NCAA",
+        75,
+        30,
+        20.37
+      ],
+      [
+        "NCAA",
+        80,
+        30,
+        22.87
+      ]
+    ]
+  },
+  {
+    "sample": 18,
+    "player": "PF",
+    "ovr": 71,
+    "potential": 83,
+    "estimate": 71.71,
+    "pick": "2031년 미지명",
+    "mvp": {
+      "id": "okc-shai-gilgeous-alexander",
+      "name": "Shai Gilgeous-Alexander",
+      "team": "OKC",
+      "average": 27.65
+    },
+    "perYear": [
+      [
+        "HS",
+        48,
+        28,
+        6.29
+      ],
+      [
+        "HS",
+        54,
+        28,
+        12.86
+      ],
+      [
+        "HS",
+        60,
+        28,
+        19.71
+      ],
+      [
+        "HS",
+        67,
+        28,
+        26.04
+      ],
+      [
+        "NCAA",
+        71,
+        30,
+        13.43
+      ]
+    ]
+  },
+  {
+    "sample": 19,
+    "player": "C",
+    "ovr": 69,
+    "potential": 71,
+    "estimate": 71.04,
+    "pick": "2033년 미지명",
+    "mvp": {
+      "id": "min-anthony-edwards",
+      "name": "Anthony Edwards",
+      "team": "SAS",
+      "average": 27.57
+    },
+    "perYear": [
+      [
+        "HS",
+        49,
+        27,
+        5.44
+      ],
+      [
+        "HS",
+        56,
+        28,
+        14.04
+      ],
+      [
+        "HS",
+        61,
+        28,
+        17.82
+      ],
+      [
+        "HS",
+        65,
+        28,
+        18.75
+      ],
+      [
+        "NCAA",
+        67,
+        30,
+        13.03
+      ],
+      [
+        "NCAA",
+        68,
+        30,
+        15.07
+      ],
+      [
+        "NCAA",
+        69,
+        30,
+        16.2
+      ]
+    ]
+  }
+]
