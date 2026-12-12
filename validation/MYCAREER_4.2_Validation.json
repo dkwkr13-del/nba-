@@ -1,0 +1,63 @@
+{
+  "version": "4.2",
+  "rules": 184,
+  "new_rules": 36,
+  "test_plans": 108,
+  "new_test_plans": 36,
+  "conflict_resolutions": 16,
+  "cross_system_scenarios": 6,
+  "bytes": 234273,
+  "lines": 1111,
+  "sha256": "578956d92b2895449054f356c8e412e3d7d6c8021b7048ad586248b928662e62",
+  "preserved": {
+    "4.1.1": {
+      "bytes": 163295,
+      "sha256": "7aa0a9c7e08daa45c33dc6b49e90341c2fb96e2611058f1bbce4eee8dabdd706"
+    },
+    "4.1": {
+      "bytes": 135523,
+      "sha256": "cfa23212a4eb9f0fc0f83d00d25639eb3f4a0895af1b0224fb4a862e496adcf2"
+    },
+    "4.0": {
+      "bytes": 97131,
+      "sha256": "45ecff6d7c2695df914925d8cb2e374227233c872662f4e83dc5a20c91eee0c5"
+    }
+  },
+  "document_checks": {
+    "4.1.1_exact_suffix": true,
+    "4.1_exact_suffix": true,
+    "4.0_exact_suffix": true,
+    "4.1.1_expected_sha": true,
+    "4.1_expected_sha": true,
+    "4.0_expected_sha": true,
+    "all_rule_ids_present": true,
+    "all_test_ids_present": true,
+    "new_rule_ids_ordered_once": true,
+    "new_test_ids_ordered_once": true,
+    "conflict_ids_ordered_once": true,
+    "readback_equal": true,
+    "exact_rule_headings_unique": true,
+    "exact_test_headings_unique": true
+  },
+  "runtime_tests": "NOT_RUN",
+  "save_migration": "NOT_RUN; no save files modified",
+  "real_data_collection": "NOT_RUN",
+  "github": "NOT_UPLOADED",
+  "library": "NOT_UPLOADED",
+  "formula_fixture_checks": {
+    "scope": "Isolated synthetic arithmetic/reference RNG mapping checks only; not T01–T108 or a game engine test.",
+    "checks": {
+      "rng_open_interval_exact_endpoints": true,
+      "rng_same_input_reproduces_and_domain_changes": true,
+      "shot_scoring_identity": true,
+      "zero_risk": true,
+      "competing_risk_weights_sum": true,
+      "scout_precision_example": true,
+      "asset_exchange_and_loan_net_worth": true,
+      "supply_conservation": true,
+      "lottery_renormalization": true,
+      "role_training_budget_example": true
+    },
+    "example_rng_value": 0.8970334422236451
+  }
+}
